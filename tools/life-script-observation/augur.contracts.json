@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "importFrom": "../contract-runtime.mjs",
+  "runtimeFile": "contract-runtime.mjs",
+  "contracts": [
+    {
+      "id": "C-18",
+      "criterion": "C-18 steamRequest(…): WebAPI の input_json にアプリ ID と言語配列を載せる",
+      "symbol": "steamRequest",
+      "file": "lib/steam-api.mjs",
+      "module": "contracts/steam.mjs"
+    },
+    {
+      "id": "C-19",
+      "criterion": "C-19 xRequest(…): 公式 API の全期間検索に公開アカウントと UTC 範囲を渡す",
+      "symbol": "xRequest",
+      "file": "lib/x-api.mjs",
+      "module": "contracts/x.mjs"
+    },
+    {
+      "id": "C-20",
+      "criterion": "C-20 observationRow(…): 観測行には内部連番を持たせ、外部 ID と照合 URL を分離する",
+      "symbol": "observationRow",
+      "file": "lib/storage.mjs",
+      "module": "contracts/storage.mjs"
+    },
+    {
+      "id": "C-21",
+      "criterion": "C-21 targetSummary(…): 作品向け割合の分母には各発言 ID を最大一度だけ数える",
+      "symbol": "targetSummary",
+      "file": "lib/target.mjs",
+      "module": "contracts/target.mjs"
+    }
+  ]
+}

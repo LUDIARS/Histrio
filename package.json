@@ -2,5 +2,15 @@
   "name": "histrio",
   "version": "0.1.0",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "observe:test": "node --test tools/life-script-observation/test/observation.test.mjs",
+    "observe:steam": "node tools/life-script-observation/collect-steam.mjs",
+    "observe:x": "node tools/life-script-observation/collect-x-grok.mjs",
+    "observe:x-api": "node tools/life-script-observation/collect-x-api.mjs",
+    "observe:clean": "node tools/life-script-observation/clean.mjs",
+    "observe:judge": "node tools/life-script-observation/judge.mjs",
+    "observe:sample": "node tools/life-script-observation/sample.mjs",
+    "observe:analyze": "node tools/life-script-observation/analyze.mjs"
+  }
 }
