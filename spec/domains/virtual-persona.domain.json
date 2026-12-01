@@ -39,6 +39,9 @@
     },
     {
       "pathPattern": "(^|/)tests/(questionnaire[.]cpp|fixtures/life-script/[^/]+[.]json)$"
+    },
+    {
+      "pathPattern": "(^|/)tools/life-script-observation/.+$"
     }
   ],
   "specRefs": [

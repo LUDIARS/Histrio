@@ -2,3 +2,4 @@ node_modules/
 .anatomia/
 build/
 logs/
+data/observation/
