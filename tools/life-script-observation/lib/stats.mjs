@@ -51,7 +51,7 @@ export function cramersVPermutation(rows, keyA, keyB, { iterations = 1000, seed 
     const v = cramersV(perm, keyA, keyB).v ?? 0;
     sum += v; if (v >= observed.v) ge++;
   }
-  return { ...observed, p: (ge + 1) / (iterations + 1), nullMean: sum / iterations };
+  return { ...observed, p: iterations ? (ge + 1) / (iterations + 1) : null, nullMean: iterations ? sum / iterations : null };
 }
 
 function mode(labels) {
@@ -63,12 +63,25 @@ function mode(labels) {
 }
 // 個人内の安定。rows: {author, group, label}。同じ人の発言を 2 つに分け、最頻の分類が一致する割合。
 // 集団 (Steam ならアプリ) が 2 つ以上ある人は集団ごとに分ける (同じ作品の話題で揃うのを避ける)。
-function splitHalfRate(byAuthor, rand, minPerHalf) {
+function chronologicalHalves(items) {
+  const sorted = items.filter(({ t }) => Number.isFinite(t)).sort((a, b) => a.t - b.t);
+  const periods = [...new Set(sorted.map(({ period }) => period))];
+  if (periods.length === 2 && periods.every(Number.isFinite)) {
+    const first = Math.min(...periods);
+    return [sorted.filter((item) => item.period === first), sorted.filter((item) => item.period !== first)];
+  }
+  const boundary = sorted[Math.floor(sorted.length / 2)]?.t;
+  return [sorted.filter((item) => item.t < boundary), sorted.filter((item) => item.t >= boundary)];
+}
+
+function splitHalfRate(byAuthor, rand, minPerHalf, split) {
   let used = 0, same = 0;
   for (const items of byAuthor.values()) {
     const groups = [...new Set(items.map((x) => x.group))];
     let h1, h2;
-    if (groups.length >= 2) {
+    if (split === 'time' && groups.length === 1) {
+      [h1, h2] = chronologicalHalves(items);
+    } else if (groups.length >= 2) {
       const g1 = new Set(shuffled(groups, rand).filter((_, i) => i % 2 === 0));
       h1 = items.filter((x) => g1.has(x.group)); h2 = items.filter((x) => !g1.has(x.group));
     } else { const s = shuffled(items, rand); h1 = s.filter((_, i) => i % 2 === 0); h2 = s.filter((_, i) => i % 2 === 1); }
@@ -80,12 +93,19 @@ function splitHalfRate(byAuthor, rand, minPerHalf) {
   return { authors: used, rate: used ? same / used : null };
 }
 // strataKey を渡すと、分類の入れ替えをその層 (極性など) の中だけで行う。極性の癖だけで揃う分を帰無側に含めるため。
-export function splitHalfStability(rows, { minPerHalf = 2, iterations = 1000, seed = 1, strataKey = null } = {}) {
+export function splitHalfStability(rows, { minPerHalf = 2, iterations = 1000, seed = 1, strataKey = null, split = 'group' } = {}) {
+  if (split === 'time') rows = rows.filter(({ t }) => Number.isFinite(t));
   const rand = rng(seed);
   const group = (rs) => { const m = new Map(); for (const r of rs) { if (!m.has(r.author)) m.set(r.author, []); m.get(r.author).push(r); } return m; };
   // 分け方の偶然を均すため、実測も 50 通りの分け方の平均を取る。
-  let acc = 0, authors = 0, reps = 0;
-  for (let i = 0; i < 50; i++) { const r = splitHalfRate(group(rows), rand, minPerHalf); if (r.rate !== null) { acc += r.rate; authors = Math.max(authors, r.authors); reps++; } }
+  let acc = 0, authors = Infinity, reps = 0;
+  const byAuthor = group(rows);
+  const repetitions = split === 'time' && [...byAuthor.values()].every((items) => items.every(({ group }) => group === items[0].group)) ? 1 : 50;
+  for (let i = 0; i < repetitions; i++) {
+    const r = splitHalfRate(byAuthor, rand, minPerHalf, split);
+    authors = Math.min(authors, r.authors);
+    if (r.rate !== null) { acc += r.rate; reps++; }
+  }
   if (!reps) return { authors: 0, rate: null, nullMean: null, p: null };
   const rate = acc / reps;
   // 入れ替え: 分類を人の間で入れ替える (人ごとの件数と集団は保つ)。
@@ -95,7 +115,7 @@ export function splitHalfStability(rows, { minPerHalf = 2, iterations = 1000, se
   for (let it = 0; it < iterations; it++) {
     const labels = rows.map((r) => r.label);
     for (const idx of strata.values()) { const vals = shuffled(idx.map((i) => rows[i].label), rand); idx.forEach((i, j) => { labels[i] = vals[j]; }); }
-    const r = splitHalfRate(group(rows.map((x, i) => ({ ...x, label: labels[i] }))), rand, minPerHalf);
+    const r = splitHalfRate(group(rows.map((x, i) => ({ ...x, label: labels[i] }))), rand, minPerHalf, split);
     if (r.rate === null) continue;
     done++; sum += r.rate; if (r.rate >= rate) ge++;
   }
@@ -128,29 +148,59 @@ export function transitionTest(rows, { iterations = 1000, seed = 1 } = {}) {
     const perm = new Map([...by].map(([a, items]) => [a, shuffled(items, rand)]));
     const m = mutualInfo(transitions(perm)); sum += m; if (m >= mi) ge++;
   }
-  return { n: obs.n, mutualInfo: mi, nullMean: sum / iterations, p: (ge + 1) / (iterations + 1), matrix: Object.fromEntries([...obs.counts].sort()) };
+  return { n: obs.n, mutualInfo: mi, nullMean: iterations ? sum / iterations : null, p: iterations ? (ge + 1) / (iterations + 1) : null, matrix: Object.fromEntries([...obs.counts].sort()) };
 }
 
 // 本文を読まずに、付随する値 (極性・集団・文の長さ) だけで分類を当てる予測。
 // 5 分割で、学習側のます (値の組) ごとの最頻の分類を当てはめる。無いますは全体の最頻。
 // pre = (当たり − 最頻だけの当たり) / (1 − 最頻だけの当たり)。1 に近いほど、分類は付随する値の言い換え。
-export function metadataBaseline(rows, labelKey, featureKeys, { folds = 5, seed = 1 } = {}) {
+export function metadataBaseline(rows, labelKey, featureKeys, { folds = 5, seed = 1, authorKey = null } = {}) {
   const n = rows.length;
-  if (n < folds * 2) return { n, accuracy: null, majority: null, pre: null };
-  const order = shuffled(rows.map((_, i) => i), rng(seed));
+  const units = [...new Set(rows.map((row, i) => authorKey ? row[authorKey] : i))];
+  if (n < folds * 2 || units.length < folds) return { n, accuracy: null, majority: null, pre: null, models: {} };
+  const assignments = new Map(shuffled(units, rng(seed)).map((unit, i) => [unit, i % folds]));
+  const foldOf = rows.map((row, i) => assignments.get(authorKey ? row[authorKey] : i));
   const top = (m) => [...m].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0][0];
-  const cell = (r) => featureKeys.map((k) => r[k]).join('|');
-  let hit = 0, hitMajor = 0;
+  const cell = (r, keys) => JSON.stringify(keys.map((k) => r[k]));
+  const levels = featureKeys.map((_, i) => featureKeys.slice(0, featureKeys.length - i));
+  const modelKeys = [...new Map([...levels, ...featureKeys.map((key) => [key])].map((keys) => [keys.join('|'), keys]))];
+  const hits = Object.fromEntries([...modelKeys.map(([name]) => [name, 0]), ['backoff', 0]]);
+  let hitMajor = 0;
   for (let f = 0; f < folds; f++) {
-    const test = order.filter((_, i) => i % folds === f), train = order.filter((_, i) => i % folds !== f);
-    const all = new Map(), cells = new Map();
-    for (const i of train) {
-      const l = rows[i][labelKey]; all.set(l, (all.get(l) ?? 0) + 1);
-      const c = cell(rows[i]); if (!cells.has(c)) cells.set(c, new Map()); cells.get(c).set(l, (cells.get(c).get(l) ?? 0) + 1);
+    const all = new Map(), models = new Map(modelKeys.map(([name]) => [name, new Map()]));
+    for (const [i, row] of rows.entries()) {
+      if (foldOf[i] === f) continue;
+      const label = row[labelKey];
+      all.set(label, (all.get(label) ?? 0) + 1);
+      for (const [name, keys] of modelKeys) {
+        const cells = models.get(name), key = cell(row, keys);
+        if (!cells.has(key)) cells.set(key, new Map());
+        const counts = cells.get(key);
+        counts.set(label, (counts.get(label) ?? 0) + 1);
+      }
     }
     const major = top(all);
-    for (const i of test) { const c = cells.get(cell(rows[i])); if ((c ? top(c) : major) === rows[i][labelKey]) hit++; if (major === rows[i][labelKey]) hitMajor++; }
+    for (const [i, row] of rows.entries()) {
+      if (foldOf[i] !== f) continue;
+      const predictions = new Map(modelKeys.map(([name, keys]) => {
+        const counts = models.get(name).get(cell(row, keys));
+        return [name, counts ? top(counts) : null];
+      }));
+      const expected = row[labelKey];
+      for (const [name, prediction] of predictions) if ((prediction ?? major) === expected) hits[name]++;
+      const backoff = levels.find((keys) => {
+        const counts = models.get(keys.join('|')).get(cell(row, keys));
+        return counts && [...counts.values()].reduce((sum, count) => sum + count, 0) >= 2;
+      })?.join('|');
+      if ((predictions.get(backoff) ?? major) === expected) hits.backoff++;
+      if (major === expected) hitMajor++;
+    }
   }
-  const accuracy = hit / n, majority = hitMajor / n;
-  return { n, accuracy, majority, pre: majority === 1 ? null : (accuracy - majority) / (1 - majority) };
+  const majority = hitMajor / n;
+  const models = Object.fromEntries(Object.entries(hits).map(([name, hit]) => {
+    const accuracy = hit / n;
+    return [name, { accuracy, pre: majority === 1 ? null : (accuracy - majority) / (1 - majority) }];
+  }));
+  const accuracy = Math.max(...Object.values(models).map((model) => model.accuracy));
+  return { n, accuracy, majority, pre: majority === 1 ? null : (accuracy - majority) / (1 - majority), models };
 }

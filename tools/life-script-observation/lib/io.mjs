@@ -15,10 +15,18 @@ export function appendJsonl(path, rows) {
 export function writeText(path, text) { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, text); }
 
 // 投稿者 ID は保存の前に鍵付きハッシュへ置き換える。鍵はデータ置き場に 1 度だけ作り、リポには入れない。
-export function authorHasher(dataDir) {
-  const saltPath = `${dataDir}/.salt`;
-  if (!existsSync(saltPath)) { mkdirSync(dataDir, { recursive: true }); writeFileSync(saltPath, randomBytes(32).toString('hex'), { mode: 0o600 }); }
-  const salt = readFileSync(saltPath, 'utf8').trim();
+export function authorHasher(dataDir, { saltFile, env = process.env } = {}) {
+  const saltPath = saltFile || env.OBSERVE_SALT_FILE || `${dataDir}/.salt`;
+  if (env.OBSERVE_SALT === undefined && !existsSync(saltPath)) {
+    mkdirSync(dirname(saltPath), { recursive: true });
+    try {
+      writeFileSync(saltPath, randomBytes(32).toString('hex'), { mode: 0o600, flag: 'wx' });
+    } catch (error) {
+      if (error.code !== 'EEXIST') throw error;
+    }
+  }
+  const salt = (env.OBSERVE_SALT ?? readFileSync(saltPath, 'utf8')).trim();
+  if (!salt) throw new Error('観測用のハッシュ鍵が空です');
   return (id) => createHmac('sha256', salt).update(String(id)).digest('hex').slice(0, 16);
 }
 
@@ -30,7 +38,11 @@ export function parseArgs(argv, spec) {
     const key = a.slice(2);
     if (!(key in spec)) throw new Error(`知らない引数: ${a}`);
     if (typeof spec[key] === 'boolean') out[key] = true;
-    else { if (i + 1 >= argv.length) throw new Error(`${a} に値が無い`); out[key] = typeof spec[key] === 'number' ? Number(argv[++i]) : argv[++i]; }
+    else {
+      const value = argv[++i];
+      if (value === undefined || value.startsWith('--')) throw new Error(`${a} に値が無い`);
+      out[key] = typeof spec[key] === 'number' ? Number(value) : value;
+    }
   }
   return out;
 }

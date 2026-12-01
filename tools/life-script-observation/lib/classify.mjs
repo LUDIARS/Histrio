@@ -14,9 +14,16 @@ export function loadMarkers(path) {
 }
 
 function countHits(text, regexes) {
-  let n = 0;
-  for (const re of regexes) { re.lastIndex = 0; n += [...text.matchAll(re)].length; }
-  return n;
+  const spans = regexes.flatMap((re) => {
+    re.lastIndex = 0;
+    return [...text.matchAll(re)].map((match) => [match.index, match.index + match[0].length]);
+  }).sort(([a], [b]) => a - b);
+  let hits = 0, coveredUntil = -1;
+  for (const [start, end] of spans) {
+    if (start >= coveredUntil) hits++;
+    coveredUntil = Math.max(coveredUntil, end);
+  }
+  return hits;
 }
 
 // 一致数が最も多い分類を返す。0 件・同数の首位は none。
