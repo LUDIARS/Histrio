@@ -120,7 +120,7 @@ Json Store::questionnaire_examples(const Json& profile) {
 Json Store::rerun_questionnaires(const LifeScriptData& data, const Invoke& invoke) {
     std::int64_t completed = 0;
     std::int64_t failed = 0;
-    for (const auto ns : {"cc", "di", "shared"}) {
+    for (const auto ns : {"cc", "di", "io", "shared"}) {
         std::string after;
         for (;;) {
             Json persona;

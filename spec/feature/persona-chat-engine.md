@@ -69,7 +69,10 @@ Histrio ──(既存 API 呼び出し)──▶ Cc
 
 - `POST /v1/render` — persona id + intent + 文脈を渡すと persona の声色で 1 発話を描画する
   stateless API。Di の討論・議論ペーパーの話者描画が呼ぶ。
-- `GET/POST /v1/personas` — persona の trait/記憶の読み書き。namespace (`cc` / `di` / `shared`)
+- `POST /v1/personas/:id/voice-brief` — `decide` と同じ決定を記録し、`{decision_id, situation, persona{id, name, speech_style, traits, reaction_examples}, policy}` を返す。
+  LLM は呼ばない。呼び出し側 (Io の音声バディ) が自分の 1 回の発話生成に声色を混ぜるための口で、学習メモ・会話本文は返さない。
+  反応は既存の `POST /v1/decisions/:id/feedback` で返す。namespace `io` は Io のアバター人格用 (Io `spec/feature/avatar.md`)。
+- `GET/POST /v1/personas` — persona の trait/記憶の読み書き。namespace (`cc` / `di` / `io` / `shared`)
   で用途を分離し、Di 既存のペルソナエンジン v2 (Vo/Di、T1-T16 マージ済) との統合方針は
   Di 側 spec で別途確定する (Histrio 側は namespace を用意するまで)。
 

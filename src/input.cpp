@@ -74,7 +74,7 @@ void check_key(std::string_view key) {
 }
 
 void check_namespace(std::string_view name) {
-    if (name != "cc" && name != "di" && name != "shared") throw InputError("invalid namespace");
+    if (name != "cc" && name != "di" && name != "io" && name != "shared") throw InputError("invalid namespace");
 }
 
 std::uint64_t stable_hash(std::string_view text) {

@@ -154,4 +154,34 @@ void persona_delete_test() {
     require(send(api, "DELETE", "/v1/personas/a%20b?namespace=di").status == 400, "invalid id");
     require(send(api, "DELETE", "/v1/personas/alice?namespace=third").status == 400, "unknown namespace");
 }
+
+void voice_brief_test() {
+    Fixture fixture;
+    int calls = 0;
+    Api api(fixture.store, [&](std::string_view) {
+        ++calls;
+        return std::string(R"({"text":"呼ばれてはいけない"})");
+    }, 12345);
+    const Json buddy{{"id", "io-buddy"}, {"name", "イオ"}, {"speech_style", "親しみのある丁寧語"},
+                     {"traits", Json::array({"明るい"})}, {"learned_notes", Json::array({"内部メモ"})}};
+    require(send(api, "POST", "/v1/personas?namespace=io", buddy).status == 200, "put io persona");
+    const Json input{{"topic", "voice"}, {"event", "voice"},
+                     {"messages", Json::array({{{"text", "秘密の会話本文です"}}})}};
+    const auto reply = send(api, "POST", "/v1/personas/io-buddy/voice-brief?namespace=io", input);
+    require(reply.status == 200, "voice brief answers");
+    const auto brief = read_json(reply.body);
+    require(calls == 0, "voice brief does not call the LLM");
+    require(brief.at("persona").at("name") == "イオ" && brief.at("persona").at("speech_style") == "親しみのある丁寧語",
+            "persona voice fields");
+    require(!brief.at("persona").contains("learned_notes"), "learning notes stay inside Histrio");
+    for (const auto* key : {"role", "operation", "tone", "speak"})
+        require(brief.at("policy").contains(key), "voice policy fields");
+    require(!reply.body.contains("秘密の会話本文です"), "conversation text is not echoed");
+    const auto recorded = fixture.store.audit("io", brief.at("decision_id").get<std::int64_t>());
+    require(!recorded.is_null() && recorded.at("persona_id") == "io-buddy", "decision is recorded for feedback");
+    require(send(api, "POST", "/v1/personas/nobody/voice-brief?namespace=io", input).status == 404, "unknown persona");
+    require(read_json(send(api, "GET", "/v1/personas?namespace=cc").body).empty(), "io namespace is isolated");
+    require(send(api, "POST", "/v1/personas/io-buddy/voice-brief?namespace=cc", input).status == 404,
+            "other namespace cannot read io persona");
+}
 } // namespace hi::test

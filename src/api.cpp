@@ -45,13 +45,6 @@ bool hostname(std::string_view value) {
             return (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '.' || c == '-';
         });
 }
-
-Json voice_policy(const Json& profile, const Json& pattern, const Json& decision) {
-    return {{"speak", decision.at("speak")}, {"role", decision.at("role")}, {"operation", decision.at("operation")},
-            {"stance", decision.at("stance")}, {"tone", decision.at("stressed").get<bool>() ? pattern.at("stress") : pattern.at("healthy")},
-            {"egogram", profile.at("egogram")}, {"ask_situation", decision.at("situation_confidence").get<double>() < .5},
-            {"ask_other", decision.at("other_confidence").get<double>() < .5}};
-}
 }
 
 Json health() { return ::augur::invoke_observed(::augur::ContractSpec{"C-1", "874893b2", "src/api.cpp:56"}, hi::contracts::health_check, [&]() -> Json { /* augur-inject:contract-wrap:874893b2 */ return {{"status", "ok"}}; }); /* augur-inject:contract-end:874893b2 */ }
@@ -167,6 +160,12 @@ ServerResponse Api::route(const ServerRequest& request) {
             if (leaf == "profile" && method == "GET") return found(store_.profile(ns, id));
             if (leaf == "learning" && method == "GET") return found(store_.learning(ns, id));
             if (leaf == "decide" && method == "POST") return found(store_.decide(ns, id, body()));
+            if (leaf == "voice-brief" && method == "POST") {
+                const auto decision = store_.decide(ns, id, body());
+                if (decision.is_null()) return found(decision);
+                return response(200, voice_brief(store_.persona(ns, id), decision,
+                                                 store_.questionnaire_examples(decision.at("reason").at("profile"))));
+            }
             if (leaf == "questionnaire" && (method == "GET" || method == "POST"))
                 return questionnaire_route(request, ns, id);
         }
