@@ -34,10 +34,11 @@ struct Temp {
 
 inline Json seed() { return read_file(std::filesystem::path(HI_TEST_DATA) / "script-patterns.json"); }
 inline Json roles() { return read_file(std::filesystem::path(HI_TEST_DATA) / "roles.json"); }
+inline Json concerns() { return read_file(std::filesystem::path(HI_TEST_DATA) / "concerns.json"); }
 
 struct Fixture {
     Temp temp;
-    Store store{temp.path / "local.sqlite", seed(), roles()};
+    Store store{temp.path / "local.sqlite", seed(), roles(), concerns()};
 };
 
 inline lapilli::http::ServerResponse send(Api& api, std::string method, std::string target, const Json& body = nullptr) {
@@ -82,4 +83,12 @@ void claude_output_test();
 void questionnaire_reply_json_test();
 void persona_delete_test();
 void voice_brief_test();
+void constitution_test();
+void claims_test();
+void opinion_test();
+void opinion_replay_test();
+void opinion_engine_test();
+void opinion_api_test();
+void opinion_learning_test();
+void opinion_invalid_test();
 } // namespace hi::test

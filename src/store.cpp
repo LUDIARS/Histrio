@@ -62,8 +62,9 @@ Json find_persona(Database& db, std::string_view table, std::string_view ns, std
 }
 }
 
-Store::Store(const std::filesystem::path& path, const Json& patterns, const Json& roles)
-    : db_(path), roles_(review_roles(roles)) {
+Store::Store(const std::filesystem::path& path, const Json& patterns, const Json& roles,
+             const std::optional<Json>& concerns)
+    : db_(path), roles_(review_roles(roles)), concerns_(concerns ? review_concerns(*concerns) : Json{}) {
     db_.exec("PRAGMA journal_mode=WAL;");
     db_.exec(schema);
     Transaction tx(db_);
@@ -80,7 +81,7 @@ Json Store::put_persona_unlocked(std::string_view ns, const Json& persona) {
     auto payload = !existing.is_null() && field(existing, "namespace") == ns ? existing : Json::object();
     // Store only persona fields. Conversation participants belong to the input buffer.
     for (const auto* key : {"id", "name", "display_name", "description", "speech_style", "skill_template",
-                            "seed", "script_pattern_id", "origin_session_id"}) {
+                            "seed", "script_pattern_id", "origin_session_id", "opinion_engine"}) {
         if (persona.contains(key)) payload[key] = field(persona, key);
     }
     for (const auto* key : {"traits", "learned_notes"}) {
@@ -104,8 +105,17 @@ Json Store::put_persona_unlocked(std::string_view ns, const Json& persona) {
         }
         payload["signals"] = std::move(activity);
     }
+    if (persona.contains("episodes")) payload["episodes"] = persona.at("episodes");
     if (field(payload, "name").empty()) payload["name"] = id;
     payload["namespace"] = ns;
+    if (opinion_engine(payload) == experience_engine) {
+        if (concerns_.is_null()) throw InputError("the experience engine requires a concern catalog");
+        const auto formed = build_constitution(payload, concerns_);
+        // 書かれた経験だけを正本に残す。seed から選んだ経験は、毎回同じ seed から作り直せる。
+        if (field(formed, "source") == "registered") payload["episodes"] = formed.at("episodes");
+    } else if (persona.contains("episodes")) {
+        throw InputError("episodes require the experience engine");
+    }
     auto profile = derive_profile(payload);
     const auto prior = find_persona(db_, "persona_profiles", ns, id);
     if (field(prior, "namespace") == ns && prior.contains("questionnaire_run_id") && questionnaire_eligible(payload))
@@ -163,6 +173,11 @@ Json Store::profile(std::string_view ns, std::string_view id) {
         const auto pattern = script(ns, required_string(result, "script_pattern_id"));
         result["script_pattern_version"] = pattern.at("version");
         result["script_pattern_label"] = pattern.at("label");
+        const auto formed = constitution(ns, find_persona(db_, "personas", ns, id));
+        if (!formed.is_null()) {
+            result["opinion_engine"] = experience_engine;
+            result["constitution"] = formed;
+        }
     }
     return result;
 }
@@ -179,7 +194,13 @@ Json Store::render_snapshot(std::string_view ns, std::string_view id) {
     auto rule_set = db_.query("SELECT payload FROM rule_sets WHERE namespace IN (?,'shared') ORDER BY namespace=? DESC LIMIT 1");
     rule_set.bind(1, ns).bind(2, ns);
     if (rule_set.step()) matrix = read_json(rule_set.text(0)).value("role_matrix", matrix);
-    return {{"persona", persona}, {"profile", profile}, {"pattern", pattern}, {"matrix", matrix}};
+    Json snapshot{{"persona", persona}, {"profile", profile}, {"pattern", pattern}, {"matrix", matrix}};
+    const auto formed = constitution(ns, persona);
+    if (!formed.is_null()) {
+        snapshot["constitution"] = formed;
+        snapshot["concerns"] = concerns_;
+    }
+    return snapshot;
 }
 
 void Store::add_patterns(std::string_view ns, const Json& document) {
@@ -206,6 +227,18 @@ Json Store::script(std::string_view ns, std::string_view id) {
                         "WHERE v.namespace IN (?,'shared') AND p.id=? ORDER BY (v.namespace=?) DESC,v.seq DESC LIMIT 1");
     row.bind(1, ns).bind(2, id).bind(3, ns);
     return row.step() ? read_json(row.text(0)) : Json{};
+}
+
+Json Store::constitution(std::string_view ns, const Json& persona) {
+    if (persona.is_null() || opinion_engine(persona) != experience_engine) return {};
+    if (concerns_.is_null()) throw InputError("the experience engine requires a concern catalog");
+    auto rows = db_.query("SELECT key,value FROM persona_learning WHERE namespace=? AND persona_id=? "
+                          "AND pattern_id=? AND pattern_version=? AND scope='concern' ORDER BY key");
+    rows.bind(1, ns).bind(2, required_string(persona, "id")).bind(3, experience_engine)
+        .bind(4, "shared:" + required_string(concerns_, "version"));
+    auto learned = Json::object();
+    while (rows.step()) learned[rows.text(0)] = rows.real(1);
+    return build_constitution(persona, concerns_, learned);
 }
 
 Json Store::put_patterns(std::string_view ns, const Json& document) {
@@ -256,19 +289,23 @@ Json Store::decide(std::string_view ns, std::string_view id, const Json& request
     const auto persona = find_persona(db_, "personas", ns, id);
     if (persona.is_null()) return {};
     const auto profile = find_persona(db_, "persona_profiles", ns, id);
-    auto pattern = script(ns, required_string(profile, "script_pattern_id"));
+    const auto formed = constitution(ns, persona);
+    const bool lived = !formed.is_null();
+    auto pattern = lived ? experience_frame(formed, form_opinion(formed, nullptr, Json::array()))
+                         : script(ns, required_string(profile, "script_pattern_id"));
     int turns = 0;
     const auto settings = decision_settings(ns, id, pattern, request, turns);
     for (auto& [feature, vector] : pattern.at("reactions").items()) {
         const auto modifier = settings.at("reaction_learning").value(feature, 0.);
         for (auto& axis : vector) axis = std::clamp(axis.get<double>() * (1 + modifier), -1., 1.);
     }
-    auto decision = decision_record(persona, profile, pattern, request, settings, turns);
+    auto decision = lived ? experience_record(persona, profile, formed, concerns_, request, settings, turns)
+                          : decision_record(persona, profile, pattern, request, settings, turns);
     decision["namespace"] = ns;
     decision["persona_id"] = id;
-    decision["script_pattern_namespace"] = pattern.at("namespace");
+    if (!lived) decision["script_pattern_namespace"] = pattern.at("namespace");
     decision["reason"]["profile"] = profile;
-    decision["reason"]["pattern"] = pattern;
+    if (!lived) decision["reason"]["pattern"] = pattern;
     decision["reason"]["matrix"] = settings.at("matrix");
     decision["reason"]["reaction_learning"] = settings.at("reaction_learning");
     db_.query("INSERT INTO persona_decision_log(namespace,persona_id,topic,payload) VALUES(?,?,?,?)")

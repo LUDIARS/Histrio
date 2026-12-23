@@ -120,6 +120,34 @@
       "symbol": "generate_reaction_examples",
       "file": "src/questionnaire_prompts.cpp",
       "module": "contracts/questionnaire_followups.hpp"
+    },
+    {
+      "id": "C-22",
+      "criterion": "C-22 build_constitution(…): 経験の列から関心ごとの強さと考えの固さを [0,1] で作る",
+      "symbol": "build_constitution",
+      "file": "src/constitution.cpp",
+      "module": "contracts/constitution.hpp"
+    },
+    {
+      "id": "C-23",
+      "criterion": "C-23 extract_claims(…): 論点の関心・向き・強さだけを返し、本文と話者を残さない",
+      "symbol": "extract_claims",
+      "file": "src/claims.cpp",
+      "module": "contracts/claims.hpp"
+    },
+    {
+      "id": "C-24",
+      "criterion": "C-24 form_opinion(…): 論点と賛否を整合させ、賛否を [-1,1]、理由を 3 件以内で返す",
+      "symbol": "form_opinion",
+      "file": "src/opinion.cpp",
+      "module": "contracts/opinion.hpp"
+    },
+    {
+      "id": "C-25",
+      "criterion": "C-25 opinion_stance(…): 意見を立場の 5 軸へ写し、各軸を [-1,1] に収める",
+      "symbol": "opinion_stance",
+      "file": "src/opinion.cpp",
+      "module": "contracts/opinion_stance.hpp"
     }
   ]
 }

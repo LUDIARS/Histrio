@@ -5,24 +5,30 @@ Json Store::learning(std::string_view ns, std::string_view id) {
     check_namespace(ns);
     check_key(id);
     std::lock_guard lock(mutex_);
-    auto profile = db_.query("SELECT payload FROM persona_profiles WHERE id=? AND namespace IN (?,'shared') "
-                             "ORDER BY namespace=? DESC LIMIT 1");
+    auto profile = db_.query("SELECT f.payload,p.payload FROM persona_profiles f JOIN personas p "
+                             "ON p.namespace=f.namespace AND p.id=f.id WHERE f.id=? AND f.namespace IN (?,'shared') "
+                             "ORDER BY f.namespace=? DESC LIMIT 1");
     profile.bind(1, id).bind(2, ns).bind(3, ns);
     if (!profile.step()) return {};
-    const auto pattern_id = required_string(read_json(profile.text(0)), "script_pattern_id");
-    const auto pattern = script(ns, pattern_id);
+    const auto formed = constitution(ns, read_json(profile.text(1)));
+    const bool lived = !formed.is_null();
+    const auto pattern = lived ? experience_frame(formed, form_opinion(formed, nullptr, Json::array()))
+                               : script(ns, required_string(read_json(profile.text(0)), "script_pattern_id"));
+    const auto pattern_id = required_string(pattern, "id");
     const auto version = required_string(pattern, "version");
     auto rows = db_.query("SELECT scope,key,value FROM persona_learning WHERE namespace=? AND persona_id=? "
                           "AND pattern_id=? AND pattern_version=? ORDER BY scope,key");
     rows.bind(1, ns).bind(2, id).bind(3, pattern_id).bind(4, required_string(pattern, "namespace") + ":" + version);
     auto weights = Json::object();
     while (rows.step()) weights[rows.text(0)][rows.text(1)] = rows.real(2);
+    if (lived) return {{"opinion_engine", pattern_id}, {"concern_catalog_version", version}, {"weights", weights}};
     return {{"script_pattern_id", pattern_id}, {"script_pattern_version", version}, {"weights", weights}};
 }
 
 Json Store::decision_settings(std::string_view ns, std::string_view id, const Json& pattern,
                               const Json& request, int& turns) {
     Json previous = Json::object();
+    Json opinion;
     auto weights = Json::object();
     auto reactions = Json::object();
     const auto topic = field(request, "topic");
@@ -33,7 +39,14 @@ Json Store::decision_settings(std::string_view ns, std::string_view id, const Js
         if (last.step()) {
             const auto value = read_json(last.text(0));
             turns = value.at("stress_turns").get<int>();
-            if (request.value("incremental", false)) previous = value.at("features");
+            if (request.value("incremental", false)) {
+                previous = value.at("features");
+                // 途中でエンジンやカタログが変わった話題では、意見を作り直す。
+                if (value.contains("opinion")
+                    && field(value.at("reason").at("constitution"), "catalog_version") == field(pattern, "version"))
+                    opinion = {{"position", value.at("opinion").at("position")},
+                               {"arguments", value.at("opinion").at("arguments")}};
+            }
         }
     } else if (request.value("incremental", false)) {
         throw InputError("incremental mode requires a topic");
@@ -55,15 +68,19 @@ Json Store::decision_settings(std::string_view ns, std::string_view id, const Js
         if (learned.text(0) == scope) weights[key] = value;
         if (learned.text(0) == "reaction") reactions[key] = value;
     }
-    return {{"matrix", matrix}, {"weights", weights}, {"reaction_learning", reactions}, {"previous_features", previous}};
+    return {{"matrix", matrix}, {"weights", weights}, {"reaction_learning", reactions}, {"previous_features", previous},
+            {"previous_opinion", opinion}};
 }
 
 void Store::apply_feedback(const Json& decision, std::int64_t day, double reward) {
     const auto ns = required_string(decision, "namespace");
     const auto persona = required_string(decision, "persona_id");
-    const auto pattern = required_string(decision, "script_pattern_id");
-    const auto version = required_string(decision, "script_pattern_namespace") + ":" +
-                         required_string(decision, "script_pattern_version");
+    const auto& frame = decision.at("reason").at("pattern");
+    const bool lived = decision.contains("opinion");
+    const auto pattern = lived ? required_string(frame, "id") : required_string(decision, "script_pattern_id");
+    const auto version = lived ? required_string(frame, "namespace") + ":" + required_string(frame, "version")
+                               : required_string(decision, "script_pattern_namespace") + ":" +
+                                 required_string(decision, "script_pattern_version");
     const auto decision_id = decision.at("decision_id").get<std::int64_t>();
     const auto update = [&](const std::string& scope, const std::string& key) {
         auto previous = db_.query("SELECT day,baseline,value FROM persona_learning WHERE namespace=? AND persona_id=? "
@@ -86,6 +103,12 @@ void Store::apply_feedback(const Json& decision, std::int64_t day, double reward
             .bind(1, decision_id).bind(2, day).bind(3, scope).bind(4, key).bind_real(5, current).bind_real(6, value).step();
     };
     update("role:" + required_string(decision, "situation"), required_string(decision, "role"));
+    if (lived) {
+        // 意見を一番動かした関心だけが育つ。上限は反応表の学習と同じ。
+        const auto& reasons = decision.at("opinion").at("reasons");
+        if (!reasons.empty()) update("concern", required_string(reasons.at(0), "concern"));
+        return;
+    }
     const auto& active = decision.at("features");
     for (const auto& [feature, _] : decision.at("reason").at("pattern").at("reactions").items()) {
         if (active.value(feature, 0) > 0) update("reaction", feature);

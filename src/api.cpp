@@ -142,9 +142,16 @@ ServerResponse Api::route(const ServerRequest& request) {
             persona["reaction_examples"] = store_.questionnaire_examples(recorded.at("reason").at("profile"));
         } else {
             const auto context = input.value("context", Json::object());
-            auto decision = decision_record(snapshot.at("persona"), snapshot.at("profile"), snapshot.at("pattern"),
-                                            context, {{"matrix", snapshot.at("matrix")}}, 0);
-            policy = voice_policy(snapshot.at("profile"), snapshot.at("pattern"), decision);
+            const Json settings{{"matrix", snapshot.at("matrix")}};
+            if (snapshot.contains("constitution")) {
+                const auto decision = experience_record(snapshot.at("persona"), snapshot.at("profile"), snapshot.at("constitution"),
+                                                        snapshot.at("concerns"), context, settings, 0);
+                policy = voice_policy(snapshot.at("profile"), decision.at("reason").at("pattern"), decision);
+            } else {
+                const auto decision = decision_record(snapshot.at("persona"), snapshot.at("profile"), snapshot.at("pattern"),
+                                                      context, settings, 0);
+                policy = voice_policy(snapshot.at("profile"), snapshot.at("pattern"), decision);
+            }
             persona["reaction_examples"] = store_.questionnaire_examples(snapshot.at("profile"));
         }
         const auto rendered = render(persona, input, policy, invoke_);

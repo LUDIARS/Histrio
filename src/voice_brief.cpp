@@ -2,10 +2,13 @@
 
 namespace hi {
 Json voice_policy(const Json& profile, const Json& pattern, const Json& decision) {
-    return {{"speak", decision.at("speak")}, {"role", decision.at("role")}, {"operation", decision.at("operation")},
+    Json policy{{"speak", decision.at("speak")}, {"role", decision.at("role")}, {"operation", decision.at("operation")},
             {"stance", decision.at("stance")}, {"tone", decision.at("stressed").get<bool>() ? pattern.at("stress") : pattern.at("healthy")},
             {"egogram", profile.at("egogram")}, {"ask_situation", decision.at("situation_confidence").get<double>() < .5},
             {"ask_other", decision.at("other_confidence").get<double>() < .5}};
+    // 経験エンジンの意見は、理由と元になった経験を言葉にできる。人生脚本の方針には何も足さない。
+    if (decision.contains("opinion")) policy["reasons"] = decision.at("opinion").at("reasons");
+    return policy;
 }
 
 Json voice_brief(const Json& persona, const Json& decision, const Json& reaction_examples) {

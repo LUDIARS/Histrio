@@ -5,6 +5,7 @@ Histrio は Concordia と Discutere が共用する C++23 のペルソナ・会�
 - [ペルソナ・会話エンジン](spec/feature/persona-chat-engine.md)
 - [ロールモデル](spec/feature/role-model-engine.md)
 - [人生脚本と OK 牧場](spec/feature/virtual-persona-life-script.md)
+- [経験エンジン](spec/feature/experience-opinion-engine.md): 人生脚本を使わない、もう 1 つの人格・意見形成
 
 ## ビルドと検証
 
@@ -41,11 +42,11 @@ Cc フィードはループバックの設定済み URL に `GET` と Bearer ト
 | --- | --- |
 | `GET /health` | `{"status":"ok"}` |
 | `GET /v1/personas` | 人格一覧 |
-| `POST /v1/personas` | `id` をキーに更新。任意の `seed`、`signals`、`script_pattern_id`、声色などを受け取る |
+| `POST /v1/personas` | `id` をキーに更新。任意の `seed`、`signals`、`script_pattern_id`、声色などを受け取る。`opinion_engine: "experience"` と `episodes` で経験エンジンを選ぶ |
 | `DELETE /v1/personas/:id` | 指定 namespace の人格と、そのプロフィール・アンケート run・判断ログ・学習値を消す。`shared` の同名人格は残る。アンケート実行中は 409、無ければ 404 |
 | `GET /v1/personas/:id/profile` | `script_pattern_id`、版・表示名、エゴグラムなど |
-| `GET /v1/personas/:id/learning` | 現在版のロール重みと反応表の補正値 |
-| `POST /v1/personas/:id/decide` | `messages`、任意の `event`、`situation`、`topic` を受け取り、根拠と判断 ID を保存。`incremental: true` は同じ話題の新規メッセージだけを渡す |
+| `GET /v1/personas/:id/learning` | 現在版のロール重みと反応表の補正値。経験エンジンの人格では関心の補正値 |
+| `POST /v1/personas/:id/decide` | `messages`、任意の `event`、`situation`、`topic` を受け取り、根拠と判断 ID を保存。`incremental: true` は同じ話題の新規メッセージだけを渡す。経験エンジンの人格には、メッセージごとに `claims` (論点) を付けられる |
 | `POST /v1/render` | `persona_id`、`intent`、`context` と任意の `decision_id` から発話を 1 件描画。`skipped` は静観または描画不可を表す |
 | `GET /v1/decisions/:id` | 判断の根拠・版・学習履歴 |
 | `POST /v1/decisions/:id/feedback` | 一意な `id` と `kind` を受け、上限付きで学習 |

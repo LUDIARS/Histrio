@@ -35,6 +35,8 @@ AI の「仮想人格」を定義する。人格は**人生脚本のパターン
 
 とする。LLM 不使用・決定的・説明可能の原則は維持する。
 
+> 2026-12-22: 脚本パターンを使わない [経験エンジン](experience-opinion-engine.md) を人格ごとに選べる。本書は既定のエンジンの正本のまま。
+
 ## 1. 仮想人格の定義
 
 `persona_profiles` ([role-model-engine.md §1](role-model-engine.md#1-脚本層--persona-プロファイル)) を拡張し、

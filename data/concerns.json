@@ -1,0 +1,625 @@
+{
+  "version": "concerns-2026-12-22.1",
+  "tuning": {
+    "base_care": 0.2,
+    "loss_rate": 0.65,
+    "gain_rate": 0.45,
+    "carryover": 0.5,
+    "gain": 1.8,
+    "feedback": 0.9,
+    "inertia": 0.6,
+    "change_evidence": 0.2
+  },
+  "concerns": [
+    {
+      "id": "speed",
+      "label": "早さ・納期",
+      "serves_others": false,
+      "helps": [
+        "早く終わ",
+        "早くな",
+        "早く出せ",
+        "間に合う",
+        "間に合い",
+        "短縮",
+        "前倒し",
+        "すぐ出せ",
+        "すぐ終わ",
+        "速くな"
+      ],
+      "harms": [
+        "遅れ",
+        "遅くな",
+        "間に合わな",
+        "延期",
+        "長引",
+        "時間がかか",
+        "時間を食",
+        "後ろ倒し"
+      ],
+      "quantities": [
+        {
+          "text": "納期",
+          "effect": "harm_if_up"
+        },
+        {
+          "text": "待ち時間",
+          "effect": "harm_if_up"
+        },
+        {
+          "text": "工期",
+          "effect": "harm_if_up"
+        },
+        {
+          "text": "開発速度",
+          "effect": "help_if_up"
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "label": "出来・品質",
+      "serves_others": false,
+      "helps": [
+        "仕上がりが良",
+        "完成度が上が",
+        "丁寧に作",
+        "精度が上が",
+        "見栄えが良",
+        "磨け",
+        "磨き込"
+      ],
+      "harms": [
+        "雑にな",
+        "粗くな",
+        "質が落",
+        "品質が落",
+        "完成度が下が",
+        "中途半端",
+        "やっつけ"
+      ],
+      "quantities": [
+        {
+          "text": "品質",
+          "effect": "help_if_up"
+        },
+        {
+          "text": "クオリティ",
+          "effect": "help_if_up"
+        },
+        {
+          "text": "完成度",
+          "effect": "help_if_up"
+        },
+        {
+          "text": "精度",
+          "effect": "help_if_up"
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "label": "安全・壊れにくさ",
+      "serves_others": false,
+      "helps": [
+        "安全",
+        "安定す",
+        "壊れにく",
+        "復旧でき",
+        "戻せる",
+        "守れる",
+        "事故を防"
+      ],
+      "harms": [
+        "危な",
+        "危険",
+        "壊れ",
+        "壊す",
+        "落ちる",
+        "漏れ",
+        "消える",
+        "巻き込",
+        "脆弱",
+        "不安定"
+      ],
+      "quantities": [
+        {
+          "text": "バグ",
+          "effect": "harm_if_present"
+        },
+        {
+          "text": "不具合",
+          "effect": "harm_if_present"
+        },
+        {
+          "text": "障害",
+          "effect": "harm_if_present"
+        },
+        {
+          "text": "事故",
+          "effect": "harm_if_present"
+        },
+        {
+          "text": "リスク",
+          "effect": "harm_if_present"
+        },
+        {
+          "text": "クラッシュ",
+          "effect": "harm_if_present"
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "label": "手間・費用",
+      "serves_others": false,
+      "helps": [
+        "楽にな",
+        "安くな",
+        "手離れ",
+        "自動化でき",
+        "手間が省",
+        "安く済"
+      ],
+      "harms": [
+        "面倒",
+        "高くつ",
+        "割に合わな",
+        "手間がかか",
+        "保守がつら",
+        "お金がかか",
+        "工数がかか"
+      ],
+      "quantities": [
+        {
+          "text": "手間",
+          "effect": "harm_if_up"
+        },
+        {
+          "text": "工数",
+          "effect": "harm_if_up"
+        },
+        {
+          "text": "費用",
+          "effect": "harm_if_up"
+        },
+        {
+          "text": "コスト",
+          "effect": "harm_if_up"
+        },
+        {
+          "text": "保守",
+          "effect": "harm_if_up"
+        },
+        {
+          "text": "作業量",
+          "effect": "harm_if_up"
+        }
+      ]
+    },
+    {
+      "id": "novelty",
+      "label": "新しさ・挑戦",
+      "serves_others": false,
+      "helps": [
+        "新しい",
+        "新鮮",
+        "挑戦",
+        "試せる",
+        "面白い試み",
+        "他に無い",
+        "他にない",
+        "見たことが無い",
+        "見たことがない"
+      ],
+      "harms": [
+        "ありきたり",
+        "代わり映え",
+        "二番煎じ",
+        "マンネリ",
+        "使い古",
+        "どこかで見た"
+      ],
+      "quantities": [
+        {
+          "text": "新しさ",
+          "effect": "help_if_up"
+        },
+        {
+          "text": "新鮮さ",
+          "effect": "help_if_up"
+        },
+        {
+          "text": "独自性",
+          "effect": "help_if_up"
+        }
+      ]
+    },
+    {
+      "id": "continuity",
+      "label": "慣れ・一貫性",
+      "serves_others": false,
+      "helps": [
+        "今まで通り",
+        "これまで通り",
+        "慣れた",
+        "慣れて",
+        "そのまま使え",
+        "揃う",
+        "統一でき",
+        "互換が保"
+      ],
+      "harms": [
+        "覚え直",
+        "慣れ直",
+        "変わってしま",
+        "ばらばら",
+        "バラバラ",
+        "食い違",
+        "互換が切",
+        "互換性が無",
+        "違和感"
+      ],
+      "quantities": [
+        {
+          "text": "一貫性",
+          "effect": "help_if_up"
+        },
+        {
+          "text": "互換性",
+          "effect": "help_if_up"
+        },
+        {
+          "text": "統一感",
+          "effect": "help_if_up"
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "label": "人・チームへの配慮",
+      "serves_others": true,
+      "helps": [
+        "助かる",
+        "休める",
+        "無理をさせな",
+        "気持ちよく",
+        "頼みやす",
+        "入りやす",
+        "属人化が減"
+      ],
+      "harms": [
+        "しんど",
+        "疲弊",
+        "残業",
+        "徹夜",
+        "負担が増",
+        "押し付け",
+        "つらい",
+        "属人化",
+        "置いていか"
+      ],
+      "quantities": [
+        {
+          "text": "負担",
+          "effect": "harm_if_up"
+        },
+        {
+          "text": "士気",
+          "effect": "help_if_up"
+        },
+        {
+          "text": "やる気",
+          "effect": "help_if_up"
+        },
+        {
+          "text": "ストレス",
+          "effect": "harm_if_up"
+        }
+      ]
+    },
+    {
+      "id": "delight",
+      "label": "遊び手の楽しさ・体験",
+      "serves_others": true,
+      "helps": [
+        "楽しい",
+        "楽しく",
+        "気持ちいい",
+        "気持ち良い",
+        "わくわく",
+        "ワクワク",
+        "嬉しい",
+        "遊びやす",
+        "盛り上が",
+        "快適"
+      ],
+      "harms": [
+        "つまらな",
+        "退屈",
+        "飽き",
+        "萎え",
+        "理不尽",
+        "遊びにく",
+        "イライラ",
+        "冷め"
+      ],
+      "quantities": [
+        {
+          "text": "楽しさ",
+          "effect": "help_if_up"
+        },
+        {
+          "text": "爽快感",
+          "effect": "help_if_up"
+        },
+        {
+          "text": "没入感",
+          "effect": "help_if_up"
+        },
+        {
+          "text": "離脱",
+          "effect": "harm_if_up"
+        }
+      ]
+    }
+  ],
+  "markers": {
+    "up": [
+      "増",
+      "上が",
+      "上げ",
+      "高ま",
+      "高く",
+      "伸び",
+      "出る",
+      "良くな",
+      "かさ"
+    ],
+    "down": [
+      "減",
+      "下が",
+      "下げ",
+      "低く",
+      "落ち",
+      "省",
+      "削",
+      "抑",
+      "防",
+      "無くな",
+      "なくな",
+      "軽く",
+      "悪くな",
+      "要らな",
+      "いらな"
+    ],
+    "negations": [
+      "ない",
+      "なくて",
+      "なくな",
+      "ません",
+      "ずに",
+      "なさそう"
+    ],
+    "negation_exceptions": [
+      "かもしれない",
+      "かもしれません",
+      "に違いない",
+      "しかない",
+      "じゃない",
+      "ではない",
+      "ではありません"
+    ],
+    "status_quo": [
+      "今のまま",
+      "現状",
+      "このまま",
+      "従来",
+      "これまでの"
+    ],
+    "hedges": [
+      "かも",
+      "気がする",
+      "思う",
+      "そう",
+      "たぶん",
+      "恐らく",
+      "おそらく"
+    ],
+    "data": [
+      "実測",
+      "計測",
+      "データ",
+      "ログ",
+      "検証した",
+      "ベンチ",
+      "統計",
+      "アンケート"
+    ],
+    "examples": [
+      "前回",
+      "以前",
+      "例えば",
+      "たとえば",
+      "事例",
+      "経験上",
+      "昔"
+    ]
+  },
+  "evidence": {
+    "data": 0.8,
+    "example": 0.6,
+    "assertion": 0.4,
+    "hedge": 0.6
+  },
+  "episodes": [
+    {
+      "id": "late-launch",
+      "concern": "speed",
+      "outcome": "loss",
+      "intensity": 0.8,
+      "note": "磨き続けて発売時期を逃し、待っていた人がいなくなった"
+    },
+    {
+      "id": "quick-release",
+      "concern": "speed",
+      "outcome": "gain",
+      "intensity": 0.7,
+      "note": "粗いまま早く出して、もらった反応で良くなった"
+    },
+    {
+      "id": "deadline-kept",
+      "concern": "speed",
+      "outcome": "gain",
+      "intensity": 0.5,
+      "note": "締め切りを守り切って次の仕事につながった"
+    },
+    {
+      "id": "rough-shipped",
+      "concern": "quality",
+      "outcome": "loss",
+      "intensity": 0.8,
+      "note": "急いで出したものが雑だと言われ続けた"
+    },
+    {
+      "id": "last-polish",
+      "concern": "quality",
+      "outcome": "gain",
+      "intensity": 0.7,
+      "note": "最後の磨き込みで評価が大きく変わった"
+    },
+    {
+      "id": "craft-praised",
+      "concern": "quality",
+      "outcome": "gain",
+      "intensity": 0.5,
+      "note": "細部に気付いてくれた人がいた"
+    },
+    {
+      "id": "data-lost",
+      "concern": "safety",
+      "outcome": "loss",
+      "intensity": 0.9,
+      "note": "確認を省いて大事なデータを消してしまった"
+    },
+    {
+      "id": "night-outage",
+      "concern": "safety",
+      "outcome": "loss",
+      "intensity": 0.7,
+      "note": "軽い変更のはずが、夜通しの障害対応になった"
+    },
+    {
+      "id": "rollback-saved",
+      "concern": "safety",
+      "outcome": "gain",
+      "intensity": 0.6,
+      "note": "戻せる仕組みを先に作っていて救われた"
+    },
+    {
+      "id": "overbuilt",
+      "concern": "cost",
+      "outcome": "loss",
+      "intensity": 0.7,
+      "note": "凝った仕組みを作ったが、手入れが続かず捨てた"
+    },
+    {
+      "id": "budget-gone",
+      "concern": "cost",
+      "outcome": "loss",
+      "intensity": 0.8,
+      "note": "費用の見積もりを誤り、途中で止まった"
+    },
+    {
+      "id": "small-tool",
+      "concern": "cost",
+      "outcome": "gain",
+      "intensity": 0.6,
+      "note": "小さな道具で毎週の手作業が消えた"
+    },
+    {
+      "id": "copycat",
+      "concern": "novelty",
+      "outcome": "loss",
+      "intensity": 0.7,
+      "note": "無難にまとめたら、誰の記憶にも残らなかった"
+    },
+    {
+      "id": "odd-idea",
+      "concern": "novelty",
+      "outcome": "gain",
+      "intensity": 0.8,
+      "note": "反対された変わった案が一番喜ばれた"
+    },
+    {
+      "id": "prototype-fun",
+      "concern": "novelty",
+      "outcome": "gain",
+      "intensity": 0.5,
+      "note": "試しに作ったものから企画が生まれた"
+    },
+    {
+      "id": "rename-chaos",
+      "concern": "continuity",
+      "outcome": "loss",
+      "intensity": 0.7,
+      "note": "全部作り替えたら、誰も使い方が分からなくなった"
+    },
+    {
+      "id": "old-way-wins",
+      "concern": "continuity",
+      "outcome": "gain",
+      "intensity": 0.6,
+      "note": "昔からのやり方に助けられた"
+    },
+    {
+      "id": "shared-rule",
+      "concern": "continuity",
+      "outcome": "gain",
+      "intensity": 0.5,
+      "note": "決まりを揃えたら、話が早くなった"
+    },
+    {
+      "id": "friend-burnout",
+      "concern": "people",
+      "outcome": "loss",
+      "intensity": 0.9,
+      "note": "無理を重ねた仲間が抜けてしまった"
+    },
+    {
+      "id": "silent-member",
+      "concern": "people",
+      "outcome": "loss",
+      "intensity": 0.6,
+      "note": "黙っていた人の不満に、最後まで気付けなかった"
+    },
+    {
+      "id": "team-lifted",
+      "concern": "people",
+      "outcome": "gain",
+      "intensity": 0.7,
+      "note": "助け合えたチームで、できないはずの物ができた"
+    },
+    {
+      "id": "empty-room",
+      "concern": "delight",
+      "outcome": "loss",
+      "intensity": 0.7,
+      "note": "仕組みは立派なのに、遊んだ人が笑っていなかった"
+    },
+    {
+      "id": "smile-seen",
+      "concern": "delight",
+      "outcome": "gain",
+      "intensity": 0.8,
+      "note": "遊んだ人が声を上げて笑うのを見た"
+    },
+    {
+      "id": "kind-tutorial",
+      "concern": "delight",
+      "outcome": "gain",
+      "intensity": 0.5,
+      "note": "最初の案内を直したら、最後まで遊んでもらえた"
+    }
+  ]
+}

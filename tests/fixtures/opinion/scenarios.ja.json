@@ -1,0 +1,384 @@
+{
+  "note": "比較用に作った会話。実在の会話ではない。先頭 6 件は、語の特徴 (提案・リスク) が同じで中身だけが違う",
+  "matched": 6,
+  "scenarios": [
+    {
+      "id": "autosave",
+      "topic": "保存の仕組みを作り直す",
+      "messages": [
+        {
+          "speaker": "s0",
+          "text": "自動保存に作り直す案です。データが消えることは減ります。",
+          "claims": [
+            {
+              "concern": "safety",
+              "direction": "helps",
+              "kind": "assertion"
+            }
+          ]
+        },
+        {
+          "speaker": "s1",
+          "text": "書き出しが遅くなる懸念があります。",
+          "claims": [
+            {
+              "concern": "speed",
+              "direction": "harms",
+              "kind": "assertion"
+            }
+          ]
+        },
+        {
+          "speaker": "s2",
+          "text": "実測では消失がほぼ無くなりました。",
+          "claims": [
+            {
+              "concern": "safety",
+              "direction": "helps",
+              "kind": "data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shader-trial",
+      "topic": "新しい絵作りを試す",
+      "messages": [
+        {
+          "speaker": "s0",
+          "text": "今までに無い絵を試す案です。",
+          "claims": [
+            {
+              "concern": "novelty",
+              "direction": "helps",
+              "kind": "assertion"
+            }
+          ]
+        },
+        {
+          "speaker": "s1",
+          "text": "覚え直しになる懸念があります。",
+          "claims": [
+            {
+              "concern": "continuity",
+              "direction": "harms",
+              "kind": "assertion"
+            }
+          ]
+        },
+        {
+          "speaker": "s2",
+          "text": "実測では遊んだ人の反応が良くなりました。",
+          "claims": [
+            {
+              "concern": "delight",
+              "direction": "helps",
+              "kind": "data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "night-patch",
+      "topic": "週末に急いで出す",
+      "messages": [
+        {
+          "speaker": "s0",
+          "text": "週末に前倒しで出す案です。",
+          "claims": [
+            {
+              "concern": "speed",
+              "direction": "helps",
+              "kind": "assertion"
+            }
+          ]
+        },
+        {
+          "speaker": "s1",
+          "text": "チームが疲弊する懸念があります。",
+          "claims": [
+            {
+              "concern": "people",
+              "direction": "harms",
+              "kind": "assertion"
+            }
+          ]
+        },
+        {
+          "speaker": "s2",
+          "text": "実測では一週間早く出せます。",
+          "claims": [
+            {
+              "concern": "speed",
+              "direction": "helps",
+              "kind": "data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tool-swap",
+      "topic": "道具を乗り換える",
+      "messages": [
+        {
+          "speaker": "s0",
+          "text": "手間が減る道具へ乗り換える案です。",
+          "claims": [
+            {
+              "concern": "cost",
+              "direction": "helps",
+              "kind": "assertion"
+            }
+          ]
+        },
+        {
+          "speaker": "s1",
+          "text": "やり方がばらばらになる懸念があります。",
+          "claims": [
+            {
+              "concern": "continuity",
+              "direction": "harms",
+              "kind": "assertion"
+            }
+          ]
+        },
+        {
+          "speaker": "s2",
+          "text": "実測では工数が半分でした。",
+          "claims": [
+            {
+              "concern": "cost",
+              "direction": "helps",
+              "kind": "data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hard-mode",
+      "topic": "難しい遊び方を足す",
+      "messages": [
+        {
+          "speaker": "s0",
+          "text": "歯ごたえのある遊び方を足す案です。",
+          "claims": [
+            {
+              "concern": "delight",
+              "direction": "helps",
+              "kind": "assertion"
+            }
+          ]
+        },
+        {
+          "speaker": "s1",
+          "text": "作り込みの手間が増える懸念があります。",
+          "claims": [
+            {
+              "concern": "cost",
+              "direction": "harms",
+              "kind": "assertion"
+            }
+          ]
+        },
+        {
+          "speaker": "s2",
+          "text": "実測では途中でやめる人も増えました。",
+          "claims": [
+            {
+              "concern": "delight",
+              "direction": "harms",
+              "kind": "data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polish-week",
+      "topic": "一週間磨く",
+      "messages": [
+        {
+          "speaker": "s0",
+          "text": "公開前に一週間磨く案です。",
+          "claims": [
+            {
+              "concern": "quality",
+              "direction": "helps",
+              "kind": "assertion"
+            }
+          ]
+        },
+        {
+          "speaker": "s1",
+          "text": "納期が延びる懸念があります。",
+          "claims": [
+            {
+              "concern": "speed",
+              "direction": "harms",
+              "kind": "assertion"
+            }
+          ]
+        },
+        {
+          "speaker": "s2",
+          "text": "実測では一週間で不具合が四割減りました。",
+          "claims": [
+            {
+              "concern": "safety",
+              "direction": "helps",
+              "kind": "data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "old-rule",
+      "topic": "昔の決まりに戻す",
+      "messages": [
+        {
+          "speaker": "s0",
+          "text": "前回の決まりに戻す案です。",
+          "claims": [
+            {
+              "concern": "continuity",
+              "direction": "helps",
+              "kind": "assertion"
+            }
+          ]
+        },
+        {
+          "speaker": "s1",
+          "text": "以前はそれで揃っていました。",
+          "claims": [
+            {
+              "concern": "continuity",
+              "direction": "helps",
+              "kind": "example"
+            }
+          ]
+        },
+        {
+          "speaker": "s2",
+          "text": "でも、もう新鮮さは無いですね。",
+          "claims": [
+            {
+              "concern": "novelty",
+              "direction": "harms",
+              "kind": "assertion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "done-more",
+      "topic": "完成後に足す",
+      "messages": [
+        {
+          "speaker": "s0",
+          "text": "完成しました。成功です。",
+          "claims": []
+        },
+        {
+          "speaker": "s1",
+          "text": "さらに一つ足すのはどうかと思います。",
+          "claims": [
+            {
+              "concern": "delight",
+              "direction": "helps",
+              "kind": "assertion"
+            }
+          ]
+        },
+        {
+          "speaker": "s2",
+          "text": "もし足すなら、残業になります。",
+          "claims": [
+            {
+              "concern": "people",
+              "direction": "harms",
+              "kind": "assertion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "if-budget",
+      "topic": "条件付きの外注",
+      "messages": [
+        {
+          "speaker": "s0",
+          "text": "もし予算が出るなら、外注する案です。",
+          "claims": [
+            {
+              "concern": "people",
+              "direction": "helps",
+              "kind": "assertion"
+            }
+          ]
+        },
+        {
+          "speaker": "s1",
+          "text": "費用がかさみます。",
+          "claims": [
+            {
+              "concern": "cost",
+              "direction": "harms",
+              "kind": "assertion"
+            }
+          ]
+        },
+        {
+          "speaker": "s2",
+          "text": "品質が上がるかは未定です。",
+          "claims": [
+            {
+              "concern": "quality",
+              "direction": "helps",
+              "kind": "assertion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agree-fast",
+      "topic": "決まったことを急ぐ",
+      "messages": [
+        {
+          "speaker": "s0",
+          "text": "決定ですね。それで進めましょう。",
+          "claims": []
+        },
+        {
+          "speaker": "s1",
+          "text": "早く出せるので合意します。",
+          "claims": [
+            {
+              "concern": "speed",
+              "direction": "helps",
+              "kind": "assertion"
+            }
+          ]
+        },
+        {
+          "speaker": "s2",
+          "text": "壊れやすいままです。",
+          "claims": [
+            {
+              "concern": "safety",
+              "direction": "harms",
+              "kind": "assertion"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

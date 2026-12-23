@@ -60,7 +60,8 @@ int run(std::optional<std::filesystem::path> import_source, bool rerun_questionn
         const auto data = utf8_path(env("HISTRIO_DATA_DIR", "data"));
         auto questionnaire = hi::load_life_script(data / "life-script");
         if (path.has_parent_path()) std::filesystem::create_directories(path.parent_path());
-        hi::Store store(path, hi::read_file(data / "script-patterns.json"), hi::read_file(data / "roles.json"));
+        hi::Store store(path, hi::read_file(data / "script-patterns.json"), hi::read_file(data / "roles.json"),
+                        hi::read_file(data / "concerns.json"));
         if (import_source) {
             std::cout << store.import_legacy(*import_source).dump() << '\n';
             return 0;

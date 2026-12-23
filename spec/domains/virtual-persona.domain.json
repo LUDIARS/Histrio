@@ -1,6 +1,6 @@
 {
   "name": "virtual-persona",
-  "description": "仮想人格。人生脚本パターン・立場ベクトル・OK牧場の象限・会話操作・ロール選択・判断ログ・上限付き学習。",
+  "description": "仮想人格。人生脚本パターン・経験からの関心と意見形成・立場ベクトル・OK牧場の象限・会話操作・ロール選択・判断ログ・上限付き学習。",
   "presetRules": [],
   "templateRules": [],
   "membership": [
@@ -41,12 +41,28 @@
       "pathPattern": "(^|/)tests/(questionnaire[.]cpp|fixtures/life-script/[^/]+[.]json)$"
     },
     {
-      "pathPattern": "(^|/)tools/life-script-observation/.+$"
+      "pathPattern": "(^|/)tools/(life-script-observation|opinion-comparison)/.+$"
+    },
+    {
+      "pathPattern": "(^|/)src/(claims|constitution|opinion)[.]cpp$"
+    },
+    {
+      "pathPattern": "(^|/)src/experience[.]hpp$"
+    },
+    {
+      "pathPattern": "(^|/)contracts/(claims|constitution|opinion|opinion_stance)[.]hpp$"
+    },
+    {
+      "pathPattern": "(^|/)data/concerns[.]json$"
+    },
+    {
+      "pathPattern": "(^|/)tests/(opinion[.]cpp|fixtures/opinion/[^/]+[.]json)$"
     }
   ],
   "specRefs": [
     "仮想人格 — 人生脚本パターンを反応の主因とし OK牧場を認識して会話する",
     "ロールモデルエンジン — 人生脚本 × 状況対応によるペルソナの高精度カテゴライズ",
-    "仮想人格のアンケート — 人格が人生脚本アンケートに答え、脚本パターンを決める"
+    "仮想人格のアンケート — 人格が人生脚本アンケートに答え、脚本パターンを決める",
+    "経験エンジン — 経験から関心が育ち、論点との整合で意見が決まる仮想人格"
   ]
 }

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "database.hpp"
+#include "experience.hpp"
 #include "questionnaire.hpp"
 
 #include <mutex>
@@ -10,9 +11,12 @@ namespace hi {
 
 struct Conflict : std::runtime_error { using std::runtime_error::runtime_error; };
 
+// Thread-safety: thread-safe
 class Store {
 public:
-    Store(const std::filesystem::path& path, const Json& patterns, const Json& roles);
+    /** concerns は経験エンジンの関心カタログ。渡さない場合、経験エンジンの人格は登録できない。 */
+    Store(const std::filesystem::path& path, const Json& patterns, const Json& roles,
+          const std::optional<Json>& concerns = std::nullopt);
 
     Json put_persona(std::string_view ns, const Json& persona);
     Json list_personas(std::string_view ns);
@@ -41,6 +45,8 @@ private:
     Json put_persona_unlocked(std::string_view ns, const Json& persona);
     void add_patterns(std::string_view ns, const Json& document);
     Json script(std::string_view ns, std::string_view id);
+    /** 経験エンジンの人格なら学習補正込みの関心と固さ、そうでなければ null。 */
+    Json constitution(std::string_view ns, const Json& persona);
     Json decision_settings(std::string_view ns, std::string_view id, const Json& pattern,
                            const Json& request, int& turns);
     void apply_feedback(const Json& decision, std::int64_t day, double reward);
@@ -50,6 +56,7 @@ private:
     std::set<std::pair<std::string, std::string>> pending_questionnaires_;
     Database db_;
     Json roles_;
+    Json concerns_;
 };
 
 } // namespace hi

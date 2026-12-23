@@ -1,0 +1,874 @@
+[
+ {
+  "text": "結局いつものガチャとデイリーになるなら、どこかで見たゲームで終わっちゃいそう。",
+  "claims": [
+   {
+    "concern": "novelty",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "独自エディタを持つってことは、この先ずっと面倒見続けるってことですよ。",
+  "claims": [
+   {
+    "concern": "cost",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "試作ビルドは共有フォルダに上げたので、手が空いたら見てください。",
+  "claims": []
+ },
+ {
+  "text": "お疲れさまです。さっきの件、スレッド分けておきました。",
+  "claims": []
+ },
+ {
+  "text": "買ってきたUIキットで揃えると、よくある画面になるし、見た目も安っぽくなりそう。",
+  "claims": [
+   {
+    "concern": "novelty",
+    "direction": "harms"
+   },
+   {
+    "concern": "quality",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "これって対象はAndroid版だけですか?",
+  "claims": []
+ },
+ {
+  "text": "トークンをクライアントに埋め込む案は、抜かれたら終わりなので反対です。",
+  "claims": [
+   {
+    "concern": "safety",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "ブランチは feature/boss-talk で切ってあります。",
+  "claims": []
+ },
+ {
+  "text": "いいと思います!",
+  "claims": []
+ },
+ {
+  "text": "これ入れると確実にアルファ締めまたぐよね…。",
+  "claims": [
+   {
+    "concern": "speed",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "いまの手動デプロイ、手順を一個飛ばしただけで全員ログインできなくなるんですよ。スクリプト化しません?",
+  "claims": [
+   {
+    "concern": "safety",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "先に当たり判定だけ固めちゃえば、月末のビルドには余裕で間に合いそう。",
+  "claims": [
+   {
+    "concern": "speed",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "敵のHPを倍にするだけだと、ただ硬くて眠い戦闘になりそうです。",
+  "claims": [
+   {
+    "concern": "delight",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "1部屋100人にすると、ラグで対戦が台無しになるし、最悪サーバーごと死にます。",
+  "claims": [
+   {
+    "concern": "delight",
+    "direction": "harms"
+   },
+   {
+    "concern": "safety",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "既製のアセットなら3万だし、自前でモデル起こすよりだいぶ安上がり。",
+  "claims": [
+   {
+    "concern": "cost",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "それだとQAの二人に全部しわ寄せがいきますよ。",
+  "claims": [
+   {
+    "concern": "people",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "設定ファイルを一本化すれば、同じ値を4か所書き換えなくて済みます。",
+  "claims": [
+   {
+    "concern": "cost",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "関数の呼び方は変えないので、今動いてるプラグインはそのまま使えます。",
+  "claims": [
+   {
+    "concern": "continuity",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "ルールを毎週変えるの、せっかく覚えたことが無駄になるし、運営も毎週徹夜コースじゃないですか。",
+  "claims": [
+   {
+    "concern": "continuity",
+    "direction": "harms"
+   },
+   {
+    "concern": "people",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "協力プレイを足せば友達と笑える場面は増えるけど、その後の運用コストは覚悟しないと。",
+  "claims": [
+   {
+    "concern": "delight",
+    "direction": "helps"
+   },
+   {
+    "concern": "cost",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "せっかくみんなUnityの流儀で覚えたのに、ここで座標系を逆にするのはなあ。",
+  "claims": [
+   {
+    "concern": "continuity",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "今のままだとシェーダー一個直すたびに20分待ちなので、分割ビルドは早めにやりたいです。",
+  "claims": [
+   {
+    "concern": "speed",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "週末イベントの監視、誰が張り付くんでしょう。また運営チームが休めなくなるのでは。",
+  "claims": [
+   {
+    "concern": "people",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "失敗してもいいから、1本くらい変な操作のミニゲーム混ぜておきたい。",
+  "claims": [
+   {
+    "concern": "novelty",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "レビューを2人体制にしたら、細かい作り込みの抜けはさすがに拾えるんじゃないかな。",
+  "claims": [
+   {
+    "concern": "quality",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "当番制にすれば、毎回佐藤さんだけ深夜に呼び出されることもなくなりますし。",
+  "claims": [
+   {
+    "concern": "people",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "今のUIはフォントも余白も画面ごとにバラバラで、正直売り物の見た目じゃない。共通パーツ化は賛成。",
+  "claims": [
+   {
+    "concern": "quality",
+    "direction": "helps"
+   },
+   {
+    "concern": "continuity",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "ボスと交渉して戦わずに終われるって、このジャンルであまり見ないし試す価値あると思う。",
+  "claims": [
+   {
+    "concern": "novelty",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "セーブを二重に書いておけば、途中で電源落ちても進行が消えなくて済む。",
+  "claims": [
+   {
+    "concern": "safety",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "なんとなく反対かな。うまく言えないけど。",
+  "claims": []
+ },
+ {
+  "text": "遊んだ感じは間違いなく良くなるんですが、調整役の山田さんがまたパンクしそうで…。",
+  "claims": [
+   {
+    "concern": "delight",
+    "direction": "helps"
+   },
+   {
+    "concern": "people",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "自動バックアップが回ってればデータ飛ばす心配もないし、担当の人も夜ちゃんと寝られますよ。",
+  "claims": [
+   {
+    "concern": "safety",
+    "direction": "helps"
+   },
+   {
+    "concern": "people",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "命名は既存のエンジン側に合わせておいたほうが、読むとき頭を切り替えずに済みます。",
+  "claims": [
+   {
+    "concern": "continuity",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "スタミナ制にすると、ノッてきたところで止められる感じがしません?",
+  "claims": [
+   {
+    "concern": "delight",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "イベントの開始日は14日の15時で合ってますか?",
+  "claims": []
+ },
+ {
+  "text": "スケジュール表のリンク切れてるみたいです。",
+  "claims": []
+ },
+ {
+  "text": "見たことない絵になるのは確か。ただ端末によっては熱で落ちるかもしれないです。",
+  "claims": [
+   {
+    "concern": "novelty",
+    "direction": "helps"
+   },
+   {
+    "concern": "safety",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "A案とB案、どっちから先に話します?",
+  "claims": []
+ },
+ {
+  "text": "3分おきに広告挟まるの、自分だったら即アンインストールするな。",
+  "claims": [
+   {
+    "concern": "delight",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "全キャラ分の表情差分を描き起こす、となると外注費が倍になりません?",
+  "claims": [
+   {
+    "concern": "cost",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "型を付け直しておくと、null踏んで止まるパターンは減ると思う。",
+  "claims": [
+   {
+    "concern": "safety",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "ちょっと考えさせてください、夕方までに返事します。",
+  "claims": []
+ },
+ {
+  "text": "今のステージ案だと前作の焼き直し感が強いので、重力反転を入れるのはアリです。",
+  "claims": [
+   {
+    "concern": "novelty",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "画面の揺れを切れるオプションがあれば、酔いやすい人も最後まで遊べますよね。",
+  "claims": [
+   {
+    "concern": "delight",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "プラットフォームごとに入力処理を分けると、直すとこが3倍に増えるだけな気が。",
+  "claims": [
+   {
+    "concern": "cost",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "生成した背景をそのまま載せるのは、詰めの甘さがお客さんにバレると思います。",
+  "claims": [
+   {
+    "concern": "quality",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "最初のムービーを5分飛ばせなくするの、触ってくれた人はほぼ全員キツいって言うと思う。",
+  "claims": [
+   {
+    "concern": "delight",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "承認フローを挟む分、リリースが後ろにずれ込むのが気になります。",
+  "claims": [
+   {
+    "concern": "speed",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "ゴールした瞬間にみんなのゴーストが追いついてくるの、絶対盛り上がる。",
+  "claims": [
+   {
+    "concern": "delight",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "ガチャの確率表って誰が持ってます?",
+  "claims": []
+ },
+ {
+  "text": "これ、今まで作ったレベルデータが全部読めなくなるってことですか? さすがに厳しい。",
+  "claims": [
+   {
+    "concern": "continuity",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "引っ張って離す瞬間に振動を足したら、めちゃくちゃ気持ちよくなった。これ入れましょう。",
+  "claims": [
+   {
+    "concern": "delight",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "今は負けたらロビーまで戻されて萎えるので、その場で再戦できるようにしたいです。",
+  "claims": [
+   {
+    "concern": "delight",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "リリース前日に依存ライブラリ上げるのはさすがに事故る。",
+  "claims": [
+   {
+    "concern": "safety",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "すみません、今の話ちょっと聞き逃しました。もう一回お願いできますか。",
+  "claims": []
+ },
+ {
+  "text": "旧セーブもそのまま読めるので、前のバージョンから続けてる人も困らないです。",
+  "claims": [
+   {
+    "concern": "continuity",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "LiDARで部屋そのものをダンジョンにするやつ、まだ誰もちゃんとやってないですよね。",
+  "claims": [
+   {
+    "concern": "novelty",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "既存のコードをそのまま流用できるなら、工数はほぼゼロでいけそうですね。",
+  "claims": [
+   {
+    "concern": "continuity",
+    "direction": "helps"
+   },
+   {
+    "concern": "cost",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "続編だし同じルールで出せば前のファンは安心でしょうけど、新鮮味はゼロですよね。",
+  "claims": [
+   {
+    "concern": "continuity",
+    "direction": "helps"
+   },
+   {
+    "concern": "novelty",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "了解です、明日のMTGで改めて話しましょう。",
+  "claims": []
+ },
+ {
+  "text": "ここだけ別の状態管理を入れると、画面ごとに書き方が違うプロジェクトになっちゃう。",
+  "claims": [
+   {
+    "concern": "continuity",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "定例を隔週にするだけで、デザイナー陣はだいぶ息がつけると思います。",
+  "claims": [
+   {
+    "concern": "people",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "売れ筋に合わせて普通の横スクロールにすると、せっかくの尖りが消えませんか。",
+  "claims": [
+   {
+    "concern": "novelty",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "手堅いローグライトに絞ると、わざわざうちが作る意味が薄れる気もします。",
+  "claims": [
+   {
+    "concern": "novelty",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "全部手描きに戻すと絵の味は出るけど、1枚あたりの単価が跳ね上がる。",
+  "claims": [
+   {
+    "concern": "quality",
+    "direction": "helps"
+   },
+   {
+    "concern": "cost",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "サーバー側で検証するようにすれば、所持金を書き換えられる件は塞げますね。",
+  "claims": [
+   {
+    "concern": "safety",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "この機能、そもそも誰向けの想定なんでしょう?",
+  "claims": []
+ },
+ {
+  "text": "テンプレ通りのチュートリアルに戻す案、無難すぎて何の実験にもならないんだよな。",
+  "claims": [
+   {
+    "concern": "novelty",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "マスターデータを本番で直接いじれるようにするの、いつか誰かが吹っ飛ばす未来しか見えない。",
+  "claims": [
+   {
+    "concern": "safety",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "アセットの差し替えを企画側で触れるようになれば、エンジニア待ちがなくなるのは大きい。",
+  "claims": [
+   {
+    "concern": "speed",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "とりあえず議事録に残しておきますね。",
+  "claims": []
+ },
+ {
+  "text": "それ、前に鈴木さんが言ってたやつですよね。",
+  "claims": []
+ },
+ {
+  "text": "品質の話は来週の回でまとめてやる予定です。",
+  "claims": []
+ },
+ {
+  "text": "検証を一段増やすとデータ壊れる心配は減りますが、反映は毎回半日遅れます。",
+  "claims": [
+   {
+    "concern": "safety",
+    "direction": "helps"
+   },
+   {
+    "concern": "speed",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "翻訳のCSV、毎回手でコピペしてるのがもったいない。ボタン一発にしたいです。",
+  "claims": [
+   {
+    "concern": "cost",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "とりあえず出しちゃえ、で進めるとエフェクトの仕上がりは今より落ちます。",
+  "claims": [
+   {
+    "concern": "quality",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "色違いで敵を増やすのは安く済みますけど、遊ぶ側は3面くらいで飽きますよ。",
+  "claims": [
+   {
+    "concern": "cost",
+    "direction": "helps"
+   },
+   {
+    "concern": "delight",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "うーん、どうなんだろう。まだ判断つかないです。",
+  "claims": []
+ },
+ {
+  "text": "コメントを日本語で残すルール、学生さんにはかなり優しいと思いますよ。",
+  "claims": [
+   {
+    "concern": "people",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "新レンダラーは挑戦としてワクワクするけど、これまでの素材と互換がないのが痛い。",
+  "claims": [
+   {
+    "concern": "novelty",
+    "direction": "helps"
+   },
+   {
+    "concern": "continuity",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "私もその案に一票で。",
+  "claims": []
+ },
+ {
+  "text": "ツールをTauriに寄せれば、Windows版とMac版を別々に保守する必要がなくなる。",
+  "claims": [
+   {
+    "concern": "cost",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "ライティングをベイクし直すなら、夜の街の見え方がぐっと締まるはずです。",
+  "claims": [
+   {
+    "concern": "quality",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "範囲だけ広げて人は増やさない、だとみんなの気持ちが持たないです。",
+  "claims": [
+   {
+    "concern": "people",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "C++書ける人が一人しかいないのに、そこを全部C++にするのはその人がかわいそう。",
+  "claims": [
+   {
+    "concern": "people",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "LODをそこまで落とすと、寄ったときに角ばって見えちゃいませんか?",
+  "claims": [
+   {
+    "concern": "quality",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "自動化しても初回の仕込みで2週間は溶けるし、人も一人張り付きっぱなしですよ、たぶん。",
+  "claims": [
+   {
+    "concern": "speed",
+    "direction": "harms"
+   },
+   {
+    "concern": "cost",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "クラウドのGPU借りっぱなしは月の請求がシャレにならないかも。",
+  "claims": [
+   {
+    "concern": "cost",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "予定より2週間前倒しで出せるけど、そのぶん背景の描き込みは妥協することになる。",
+  "claims": [
+   {
+    "concern": "speed",
+    "direction": "helps"
+   },
+   {
+    "concern": "quality",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "テストを分けても別に遅くはならないし、むしろPRが朝のうちに片付くようになりますよ。",
+  "claims": [
+   {
+    "concern": "speed",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "マッチングを外部サービスに任せれば来月には出せるし、うちの二人が張り付く必要もない。",
+  "claims": [
+   {
+    "concern": "speed",
+    "direction": "helps"
+   },
+   {
+    "concern": "people",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "用語がシナリオとUIで食い違ってるので、用語集を作る案はありがたいです。",
+  "claims": [
+   {
+    "concern": "continuity",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "音の担当が仕上げに1週間使えるなら、SEの薄さはだいぶ解消できる気がする。",
+  "claims": [
+   {
+    "concern": "quality",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "ちゃんと作り直せば見栄えは上がるけど、春の発売は無理だと思ったほうがいい。",
+  "claims": [
+   {
+    "concern": "quality",
+    "direction": "helps"
+   },
+   {
+    "concern": "speed",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "モーション補間を外すと、歩きの繋ぎがカクついて見えるんですよね。",
+  "claims": [
+   {
+    "concern": "quality",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "正直、今から物理エンジン乗り換えてたら夏の出展は諦めることになると思う。",
+  "claims": [
+   {
+    "concern": "speed",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "仕様書の最新版、どこに置いてありましたっけ。",
+  "claims": []
+ },
+ {
+  "text": "新しく入った子が環境構築で心折れかけてたので、Docker化は本当に助かると思う。",
+  "claims": [
+   {
+    "concern": "people",
+    "direction": "helps"
+   }
+  ]
+ },
+ {
+  "text": "ここのスレッド化、たまにだけ落ちるやつを量産しそうで怖いです。",
+  "claims": [
+   {
+    "concern": "safety",
+    "direction": "harms"
+   }
+  ]
+ },
+ {
+  "text": "ボタン配置を変えると、前作から来た人が全員ジャンプとキャンセルを間違える。",
+  "claims": [
+   {
+    "concern": "continuity",
+    "direction": "harms"
+   }
+  ]
+ }
+]

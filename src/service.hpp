@@ -61,6 +61,9 @@ std::string choose_role(std::string_view persona, std::string_view situation, st
                         const Vector& stance, const Json& matrix, const Json& weights);
 Json decision_record(const Json& persona, const Json& profile, const Json& pattern, const Json& input,
                      const Json& settings, int stress_turns);
+/** 立場ベクトルが決まった後の共通部分 (象限・会話操作・ロール)。意見形成エンジンによらず同じ。 */
+Json conclude_decision(const Json& persona, const Json& profile, const Json& pattern, const Json& input,
+                       const Json& settings, int stress_turns, const Classification& signals, const Vector& stance);
 /** 描画と voice-brief が共有する声色の方針。決定と脚本・プロファイルから組み立てる。 */
 Json voice_policy(const Json& profile, const Json& pattern, const Json& decision);
 /** 記録済みの決定から、LLM を呼ばずに呼び出し側の 1 回の発話生成へ混ぜる声色の指示を作る。 */
