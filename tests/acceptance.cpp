@@ -20,7 +20,10 @@ int main(int argc, char** argv) {
         {"persona_delete", persona_delete_test}, {"voice_brief", voice_brief_test},
         {"constitution", constitution_test}, {"claims", claims_test}, {"opinion", opinion_test},
         {"opinion_replay", opinion_replay_test}, {"opinion_engine", opinion_engine_test}, {"opinion_api", opinion_api_test},
-        {"opinion_learning", opinion_learning_test}, {"opinion_invalid", opinion_invalid_test}
+        {"opinion_learning", opinion_learning_test}, {"opinion_invalid", opinion_invalid_test},
+        {"player_catalog", player_catalog_test}, {"player_persona", player_persona_test}, {"refusal", refusal_test},
+        {"refusal_record", refusal_record_test}, {"evaluate", evaluate_test}, {"evaluate_invalid", evaluate_invalid_test},
+        {"evaluate_stores_nothing", evaluate_stores_nothing_test}
     };
     if (argc != 2 || !tests.contains(argv[1])) return 2;
     try {

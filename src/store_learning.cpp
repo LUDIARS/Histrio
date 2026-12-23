@@ -44,8 +44,7 @@ Json Store::decision_settings(std::string_view ns, std::string_view id, const Js
                 // 途中でエンジンやカタログが変わった話題では、意見を作り直す。
                 if (value.contains("opinion")
                     && field(value.at("reason").at("constitution"), "catalog_version") == field(pattern, "version"))
-                    opinion = {{"position", value.at("opinion").at("position")},
-                               {"arguments", value.at("opinion").at("arguments")}};
+                    opinion = opinion_state(value.at("opinion"));
             }
         }
     } else if (request.value("incremental", false)) {

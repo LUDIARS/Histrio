@@ -99,27 +99,39 @@ struct ClauseView {
 Json explicit_claims(const Json& claims, const Json& catalog) {
     if (!claims.is_array() || claims.size() > 32) throw InputError("invalid claims");
     auto result = Json::array();
-    for (const auto& claim : claims) {
-        const auto concern = required_string(claim, "concern");
-        if (std::ranges::none_of(catalog.at("concerns"), [&](const Json& known) { return field(known, "id") == concern; }))
-            throw InputError("unknown concern in claim");
-        const auto direction = required_string(claim, "direction");
-        if (direction != "helps" && direction != "harms") throw InputError("claim direction must be helps or harms");
-        const auto kind = field(claim, "kind", "assertion");
-        if (kind != "data" && kind != "example" && kind != "assertion") throw InputError("unknown claim kind");
-        auto strength = catalog.at("evidence").at(kind).get<double>();
-        if (claim.contains("strength")) {
-            if (!claim.at("strength").is_number()) throw InputError("invalid claim strength");
-            strength = claim.at("strength").get<double>();
-            if (!std::isfinite(strength) || strength < 0 || strength > 1) throw InputError("invalid claim strength");
-        }
-        result.push_back({{"concern", concern}, {"direction", direction == "helps" ? 1 : -1}, {"strength", strength}});
-    }
+    for (const auto& claim : claims) result.push_back(review_claim(claim, catalog));
     return result;
 }
 }
 
-Json extract_claims(const Json& message, const Json& catalog) { return ::augur::invoke_observed(::augur::ContractSpec{"C-23", "a16420cc", "src/claims.cpp:101"}, hi::contracts::claims_check, [&]() -> Json { /* augur-inject:contract-wrap:a16420cc */
+Json review_claim(const Json& claim, const Json& catalog) {
+    if (!claim.is_object()) throw InputError("expected a claim object");
+    const auto concern = required_string(claim, "concern");
+    if (std::ranges::none_of(catalog.at("concerns"), [&](const Json& known) { return field(known, "id") == concern; }))
+        throw InputError("unknown concern in claim");
+    const auto direction = required_string(claim, "direction");
+    if (direction != "helps" && direction != "harms") throw InputError("claim direction must be helps or harms");
+    const auto kind = field(claim, "kind", "assertion");
+    if (kind != "data" && kind != "example" && kind != "assertion") throw InputError("unknown claim kind");
+    auto strength = catalog.at("evidence").at(kind).get<double>();
+    if (claim.contains("strength")) {
+        if (!claim.at("strength").is_number()) throw InputError("invalid claim strength");
+        strength = claim.at("strength").get<double>();
+        if (!std::isfinite(strength) || strength < 0 || strength > 1) throw InputError("invalid claim strength");
+    }
+    Json reviewed{{"concern", concern}, {"direction", direction == "helps" ? 1 : -1}, {"strength", strength}};
+    if (claim.contains("severity")) {
+        const auto severity = required_string(claim, "severity");
+        if (std::ranges::find(severities, severity) == severities.end()) throw InputError("unknown claim severity");
+        if (severity != severities.front()) {
+            if (direction != "harms") throw InputError("only a harm can have a severity");
+            reviewed["severity"] = severity;
+        }
+    }
+    return reviewed;
+}
+
+Json extract_claims(const Json& message, const Json& catalog) { return ::augur::invoke_observed(::augur::ContractSpec{"C-23", "a16420cc", "src/claims.cpp:132"}, hi::contracts::claims_check, [&]() -> Json { /* augur-inject:contract-wrap:a16420cc */
     const auto text = required_string(message, "text");
     if (message.contains("claims")) return explicit_claims(message.at("claims"), catalog);
     const auto& markers = catalog.at("markers");

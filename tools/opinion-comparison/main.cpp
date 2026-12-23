@@ -1,7 +1,9 @@
 // 人生脚本エンジンと経験エンジンへ同じ会話を渡し、意見の割れ方を比べて JSON で出す。
 // 合否は付けない。仕組みを外した場合と、係数を振った場合の結果も一緒に出す。
+// 引数: [母集団の名前] または --standpoint player [母集団の名前]
 #include "experience.hpp"
 #include "fixtures.hpp"
+#include "player.hpp"
 
 #include <iostream>
 #include <map>
@@ -178,6 +180,10 @@ Json extraction(const Json& catalog, const Json& labelled) {
 
 int main(int argc, char** argv) {
     try {
+        if (argc >= 3 && std::string_view(argv[1]) == "--standpoint" && std::string_view(argv[2]) == "player") {
+            std::cout << hi::tools::player_report(argc > 3 ? argv[3] : draw).dump(2) << '\n';
+            return 0;
+        }
         if (argc == 2) draw = argv[1];
         const auto catalog = hi::review_concerns(hi::test::concerns());
         const auto document = hi::read_file(fixtures / "scenarios.ja.json");

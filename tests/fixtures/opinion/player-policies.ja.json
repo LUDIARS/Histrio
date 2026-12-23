@@ -1,0 +1,617 @@
+{
+  "note": "比較用に作った施策。実在のゲームでも、実在の人の声でもない。施策・影響・向き・強さ・重さは、関心の一覧も式も見ていない書き手が付けた。concern (13 個から) と concern_of_8 (既存の 8 個だけから) は、別の 2 人が互いに見ずに付けた。none は、どの関心にも当てはまらない",
+  "policies": [
+    {
+      "id": "p1-boss-assist",
+      "policy": "高難度の剣戟アクションで、同じボスに10回負けると、被ダメージを4割減らす補助を使うか聞く画面が出るようにする",
+      "effects": [
+        {
+          "id": "p1e1",
+          "text": "何週間も止まっていたボスを越えて、その先のステージと新しい武器に触れられる",
+          "direction": "helps",
+          "strength": 0.65,
+          "severity": "ordinary",
+          "concern": "access",
+          "concern_of_8": "novelty"
+        },
+        {
+          "id": "p1e2",
+          "text": "仕事のあとの30分しか遊べない日でも、1つ先へ進んで終われる",
+          "direction": "helps",
+          "strength": 0.5,
+          "severity": "ordinary",
+          "concern": "access",
+          "concern_of_8": "speed"
+        },
+        {
+          "id": "p1e3",
+          "text": "自力であと一息のところまで来ていたのに、補助を勧める画面が出て集中が切れる",
+          "direction": "harms",
+          "strength": 0.45,
+          "severity": "ordinary",
+          "concern": "delight",
+          "concern_of_8": "delight"
+        },
+        {
+          "id": "p1e4",
+          "text": "補助を使って倒したあと、本当に自分の腕で勝ったのか分からず、達成感が薄くなる",
+          "direction": "harms",
+          "strength": 0.5,
+          "severity": "ordinary",
+          "concern": "mastery",
+          "concern_of_8": "delight"
+        },
+        {
+          "id": "p1e5",
+          "text": "補助を断って勝ったときに、自分で選んで難しいほうを越えたという誇りが残る",
+          "direction": "helps",
+          "strength": 0.35,
+          "severity": "ordinary",
+          "concern": "mastery",
+          "concern_of_8": "delight"
+        }
+      ]
+    },
+    {
+      "id": "p2-gacha-ceiling",
+      "policy": "基本無料のキャラクター収集RPGで、期間限定ガチャの天井を200連から100連に下げ、代わりに余った回数を次のガチャへ持ち越せなくする",
+      "effects": [
+        {
+          "id": "p2e1",
+          "text": "狙ったキャラを、予算の上限を決めたうえで確実に迎えられるようになる",
+          "direction": "helps",
+          "strength": 0.65,
+          "severity": "ordinary",
+          "concern": "cost",
+          "concern_of_8": "cost"
+        },
+        {
+          "id": "p2e2",
+          "text": "無料で配られる石だけでも、2か月ためれば天井に手が届く",
+          "direction": "helps",
+          "strength": 0.55,
+          "severity": "ordinary",
+          "concern": "access",
+          "concern_of_8": "cost"
+        },
+        {
+          "id": "p2e3",
+          "text": "90連で石が尽きると、そこまでの積み重ねが期間終了と同時に消える",
+          "direction": "harms",
+          "strength": 0.65,
+          "severity": "ordinary",
+          "concern": "continuity",
+          "concern_of_8": "continuity"
+        },
+        {
+          "id": "p2e4",
+          "text": "次に欲しいキャラが来るまで少しずつ引いておく、という楽しみ方ができなくなる",
+          "direction": "harms",
+          "strength": 0.4,
+          "severity": "ordinary",
+          "concern": "autonomy",
+          "concern_of_8": "delight"
+        },
+        {
+          "id": "p2e5",
+          "text": "変更前にためていた180連分の持ち越し回数が予告なしに0へ戻され、払ったお金が無駄になる",
+          "direction": "harms",
+          "strength": 0.85,
+          "severity": "betrayal",
+          "concern": "safety",
+          "concern_of_8": "continuity"
+        }
+      ]
+    },
+    {
+      "id": "p3-ranked-leaver",
+      "policy": "5対5の対戦シューターのランク戦で、途中で抜けた人に30分から7日までの参加停止を科し、残った味方の負けはそのまま数える",
+      "effects": [
+        {
+          "id": "p3e1",
+          "text": "負けそうになるとすぐ抜ける味方が減り、最後まで5人で戦える試合が増える",
+          "direction": "helps",
+          "strength": 0.6,
+          "severity": "ordinary",
+          "concern": "people",
+          "concern_of_8": "people"
+        },
+        {
+          "id": "p3e2",
+          "text": "味方が1人抜けて4人で負けた試合でも、自分がどれだけ活躍してもランクが下がる",
+          "direction": "harms",
+          "strength": 0.7,
+          "severity": "uncontrollable",
+          "concern": "mastery",
+          "concern_of_8": "none"
+        },
+        {
+          "id": "p3e3",
+          "text": "サーバー側の切断なのに途中抜けと判定され、週末のランク戦に一切入れなくなる",
+          "direction": "harms",
+          "strength": 0.7,
+          "severity": "exclusion",
+          "concern": "fairness",
+          "concern_of_8": "quality"
+        },
+        {
+          "id": "p3e4",
+          "text": "家の用事で急に席を立つこともできず、1試合40分のあいだ気が休まらない",
+          "direction": "harms",
+          "strength": 0.45,
+          "severity": "ordinary",
+          "concern": "autonomy",
+          "concern_of_8": "none"
+        },
+        {
+          "id": "p3e5",
+          "text": "負けが濃い試合でも仲間が残るので、逆転勝ちを味わえる機会が増える",
+          "direction": "helps",
+          "strength": 0.45,
+          "severity": "ordinary",
+          "concern": "delight",
+          "concern_of_8": "delight"
+        }
+      ]
+    },
+    {
+      "id": "p4-raid-checkpoint",
+      "policy": "4人協力のダンジョンゲームで、全滅しても直前の中ボスからやり直せるようにし、クリア報酬は途中の全滅回数に応じて減らす",
+      "effects": [
+        {
+          "id": "p4e1",
+          "text": "1時間かけて進んだ道のりが、最後のボスでの一度の失敗で丸ごと消えることがなくなる",
+          "direction": "helps",
+          "strength": 0.65,
+          "severity": "ordinary",
+          "concern": "safety",
+          "concern_of_8": "safety"
+        },
+        {
+          "id": "p4e2",
+          "text": "初めての人を連れて行っても、失敗を笑ってやり直せる雰囲気になる",
+          "direction": "helps",
+          "strength": 0.55,
+          "severity": "ordinary",
+          "concern": "people",
+          "concern_of_8": "people"
+        },
+        {
+          "id": "p4e3",
+          "text": "報酬が減るたびに、倒れた人を責めるチャットが飛ぶようになる",
+          "direction": "harms",
+          "strength": 0.5,
+          "severity": "ordinary",
+          "concern": "people",
+          "concern_of_8": "people"
+        },
+        {
+          "id": "p4e4",
+          "text": "自分は一度も倒れていないのに、見知らぬ味方の失敗で欲しい素材の数が半分になる",
+          "direction": "harms",
+          "strength": 0.6,
+          "severity": "uncontrollable",
+          "concern": "mastery",
+          "concern_of_8": "none"
+        },
+        {
+          "id": "p4e5",
+          "text": "中ボスごとに編成を組み替えて試せるので、攻略を相談する時間が楽しくなる",
+          "direction": "helps",
+          "strength": 0.4,
+          "severity": "ordinary",
+          "concern": "delight",
+          "concern_of_8": "delight"
+        }
+      ]
+    },
+    {
+      "id": "p5-daily-stamina",
+      "policy": "農園づくりのスマホゲームで、毎日の課題を10個から3個に減らし、残りは週末にまとめてこなせる週課題へ移す",
+      "effects": [
+        {
+          "id": "p5e1",
+          "text": "寝る前に義務のように画面を開く時間が減り、気が向いたときに畑をいじれる",
+          "direction": "helps",
+          "strength": 0.6,
+          "severity": "ordinary",
+          "concern": "autonomy",
+          "concern_of_8": "cost"
+        },
+        {
+          "id": "p5e2",
+          "text": "平日に触れなくても、日曜の午前だけで報酬に追いつける",
+          "direction": "helps",
+          "strength": 0.55,
+          "severity": "ordinary",
+          "concern": "autonomy",
+          "concern_of_8": "cost"
+        },
+        {
+          "id": "p5e3",
+          "text": "通勤中に少しずつ課題を消していく、ささやかな習慣がなくなる",
+          "direction": "harms",
+          "strength": 0.35,
+          "severity": "ordinary",
+          "concern": "continuity",
+          "concern_of_8": "continuity"
+        },
+        {
+          "id": "p5e4",
+          "text": "数日旅行に出ても、連続記録が途切れる心配をしなくて済む",
+          "direction": "helps",
+          "strength": 0.4,
+          "severity": "ordinary",
+          "concern": "autonomy",
+          "concern_of_8": "safety"
+        },
+        {
+          "id": "p5e5",
+          "text": "週末に課題が固まり、休みの日に2時間続けて収穫を繰り返すことになる",
+          "direction": "harms",
+          "strength": 0.45,
+          "severity": "ordinary",
+          "concern": "cost",
+          "concern_of_8": "cost"
+        }
+      ]
+    },
+    {
+      "id": "p6-save-transfer",
+      "policy": "据え置き機向けの狩りゲームを新しい機種へ移植するとき、旧機種のセーブデータを1回だけ引き継げるようにする",
+      "effects": [
+        {
+          "id": "p6e1",
+          "text": "800時間かけて集めた装備を、画質の上がった新しい画面でそのまま使い続けられる",
+          "direction": "helps",
+          "strength": 0.7,
+          "severity": "ordinary",
+          "concern": "continuity",
+          "concern_of_8": "continuity"
+        },
+        {
+          "id": "p6e2",
+          "text": "最初の村からやり直さずに、発売日から上位の狩りへ友人と出かけられる",
+          "direction": "helps",
+          "strength": 0.5,
+          "severity": "ordinary",
+          "concern": "continuity",
+          "concern_of_8": "continuity"
+        },
+        {
+          "id": "p6e3",
+          "text": "引き継ぎの途中で通信が切れると、旧機種のデータも新機種のデータも消え、二度と戻らない",
+          "direction": "harms",
+          "strength": 0.85,
+          "severity": "betrayal",
+          "concern": "safety",
+          "concern_of_8": "safety"
+        },
+        {
+          "id": "p6e4",
+          "text": "引き継いだ人が初日から強い武器で獲物を倒してしまい、新しく始めた人は見ているだけで終わる",
+          "direction": "harms",
+          "strength": 0.4,
+          "severity": "ordinary",
+          "concern": "access",
+          "concern_of_8": "people"
+        },
+        {
+          "id": "p6e5",
+          "text": "本体を手放してしまった人は旧データを取り出せず、引き継ぎの受付に入ることもできない",
+          "direction": "harms",
+          "strength": 0.55,
+          "severity": "exclusion",
+          "concern": "access",
+          "concern_of_8": "continuity"
+        }
+      ]
+    },
+    {
+      "id": "p7-story-skip",
+      "policy": "選択肢で結末が変わる物語アドベンチャーで、発売後の更新で全結末の分岐条件を見られる一覧図を最初から開けるようにする",
+      "effects": [
+        {
+          "id": "p7e1",
+          "text": "同じ場面を何度も読み返さなくても、見ていない結末へまっすぐ向かえる",
+          "direction": "helps",
+          "strength": 0.55,
+          "severity": "ordinary",
+          "concern": "speed",
+          "concern_of_8": "speed"
+        },
+        {
+          "id": "p7e2",
+          "text": "一覧図の結末の名前だけで、誰が裏切るのかが分かってしまう",
+          "direction": "harms",
+          "strength": 0.6,
+          "severity": "ordinary",
+          "concern": "delight",
+          "concern_of_8": "delight"
+        },
+        {
+          "id": "p7e3",
+          "text": "迷って選んだ一言が物語を変えた、という驚きが、条件を満たす作業に見えてくる",
+          "direction": "harms",
+          "strength": 0.5,
+          "severity": "ordinary",
+          "concern": "delight",
+          "concern_of_8": "delight"
+        },
+        {
+          "id": "p7e4",
+          "text": "自分の選択がどこで枝分かれしたかを見返しながら、友人と感想を語り合える",
+          "direction": "helps",
+          "strength": 0.4,
+          "severity": "ordinary",
+          "concern": "people",
+          "concern_of_8": "people"
+        },
+        {
+          "id": "p7e5",
+          "text": "攻略サイトを開いて余計なネタバレを踏む心配が減る",
+          "direction": "helps",
+          "strength": 0.3,
+          "severity": "ordinary",
+          "concern": "delight",
+          "concern_of_8": "delight"
+        }
+      ]
+    },
+    {
+      "id": "p8-idle-offline",
+      "policy": "放置系の工場経営ゲームで、アプリを閉じている間の生産を8時間分から48時間分までためられるようにし、上限を延ばす課金商品をなくす",
+      "effects": [
+        {
+          "id": "p8e1",
+          "text": "2日ぶりに開いたとき、山積みの資源で一気に設備を広げる気持ちよさがある",
+          "direction": "helps",
+          "strength": 0.55,
+          "severity": "ordinary",
+          "concern": "delight",
+          "concern_of_8": "delight"
+        },
+        {
+          "id": "p8e2",
+          "text": "夜中に倉庫があふれるのを気にして起きることがなくなる",
+          "direction": "helps",
+          "strength": 0.45,
+          "severity": "ordinary",
+          "concern": "autonomy",
+          "concern_of_8": "safety"
+        },
+        {
+          "id": "p8e3",
+          "text": "先週買った上限延長の商品が、返金もなく全員に無料で配られたのと同じになる",
+          "direction": "harms",
+          "strength": 0.6,
+          "severity": "ordinary",
+          "concern": "fairness",
+          "concern_of_8": "continuity"
+        },
+        {
+          "id": "p8e4",
+          "text": "こまめに開いて指示を出してきた人と、放っておいた人の差がほとんどなくなる",
+          "direction": "harms",
+          "strength": 0.4,
+          "severity": "ordinary",
+          "concern": "mastery",
+          "concern_of_8": "continuity"
+        },
+        {
+          "id": "p8e5",
+          "text": "資源が余りすぎて、次に何を建てるか悩む場面が減り、数日で飽きが来る",
+          "direction": "harms",
+          "strength": 0.45,
+          "severity": "ordinary",
+          "concern": "novelty",
+          "concern_of_8": "novelty"
+        }
+      ]
+    },
+    {
+      "id": "p9-balance-nerf",
+      "policy": "対戦カードゲームで、大会で使用率が4割を超えたデッキの主要カード2枚を、シーズン途中で弱体化する",
+      "effects": [
+        {
+          "id": "p9e1",
+          "text": "どの相手と当たっても同じ展開、という退屈な連戦から抜け出せる",
+          "direction": "helps",
+          "strength": 0.6,
+          "severity": "ordinary",
+          "concern": "novelty",
+          "concern_of_8": "novelty"
+        },
+        {
+          "id": "p9e2",
+          "text": "好きだけれど勝てなかった自作デッキに、また出番が回ってくる",
+          "direction": "helps",
+          "strength": 0.5,
+          "severity": "ordinary",
+          "concern": "autonomy",
+          "concern_of_8": "continuity"
+        },
+        {
+          "id": "p9e3",
+          "text": "3日前に有料パックで揃えたばかりのデッキが、補償なしで使い物にならなくなる",
+          "direction": "harms",
+          "strength": 0.85,
+          "severity": "betrayal",
+          "concern": "continuity",
+          "concern_of_8": "continuity"
+        },
+        {
+          "id": "p9e4",
+          "text": "何百戦も重ねて覚えた立ち回りを、シーズンの残り3週間で組み直さなければならない",
+          "direction": "harms",
+          "strength": 0.5,
+          "severity": "ordinary",
+          "concern": "continuity",
+          "concern_of_8": "continuity"
+        },
+        {
+          "id": "p9e5",
+          "text": "環境が動くたびに新しい組み合わせを探す、研究の楽しみが戻ってくる",
+          "direction": "helps",
+          "strength": 0.45,
+          "severity": "ordinary",
+          "concern": "novelty",
+          "concern_of_8": "novelty"
+        }
+      ]
+    },
+    {
+      "id": "p10-guild-war-schedule",
+      "policy": "24時間動く同盟戦略ゲームで、城攻めができる時間を毎晩21時から23時までに限る",
+      "effects": [
+        {
+          "id": "p10e1",
+          "text": "寝ている間に城が焼かれる不安がなくなり、朝に落ち着いてログインできる",
+          "direction": "helps",
+          "strength": 0.65,
+          "severity": "ordinary",
+          "concern": "safety",
+          "concern_of_8": "safety"
+        },
+        {
+          "id": "p10e2",
+          "text": "夜勤の人は城攻めに一度も加われず、戦功の報酬を受け取る道がなくなる",
+          "direction": "harms",
+          "strength": 0.7,
+          "severity": "exclusion",
+          "concern": "access",
+          "concern_of_8": "none"
+        },
+        {
+          "id": "p10e3",
+          "text": "同盟の仲間が同じ時間に集まるので、声を掛け合って戦う一体感が生まれる",
+          "direction": "helps",
+          "strength": 0.5,
+          "severity": "ordinary",
+          "concern": "people",
+          "concern_of_8": "people"
+        },
+        {
+          "id": "p10e4",
+          "text": "同盟主が23時直前に無断で降伏し、半年育てた自分の領地まで敵に渡ってしまう",
+          "direction": "harms",
+          "strength": 0.6,
+          "severity": "uncontrollable",
+          "concern": "safety",
+          "concern_of_8": "safety"
+        },
+        {
+          "id": "p10e5",
+          "text": "夕食や子どもの寝かしつけと重なり、毎晩どちらかを諦めることになる",
+          "direction": "harms",
+          "strength": 0.5,
+          "severity": "ordinary",
+          "concern": "autonomy",
+          "concern_of_8": "none"
+        }
+      ]
+    },
+    {
+      "id": "p11-voice-moderation",
+      "policy": "大人数で騒ぐパーティーゲームで、ボイスチャットの暴言をAIが自動で検知し、その場で発言を止める",
+      "effects": [
+        {
+          "id": "p11e1",
+          "text": "見知らぬ人に怒鳴られることが減り、声を出して遊んでみようと思える",
+          "direction": "helps",
+          "strength": 0.6,
+          "severity": "ordinary",
+          "concern": "people",
+          "concern_of_8": "people"
+        },
+        {
+          "id": "p11e2",
+          "text": "友人どうしの冗談まで暴言と判定され、盛り上がっている最中に声が消える",
+          "direction": "harms",
+          "strength": 0.5,
+          "severity": "ordinary",
+          "concern": "fairness",
+          "concern_of_8": "people"
+        },
+        {
+          "id": "p11e3",
+          "text": "方言や発音の癖のせいで何度も誤って止められ、声の合図が要るモードを遊べなくなる",
+          "direction": "harms",
+          "strength": 0.55,
+          "severity": "exclusion",
+          "concern": "access",
+          "concern_of_8": "quality"
+        },
+        {
+          "id": "p11e4",
+          "text": "子どもと一緒に遊ぶときに、スピーカーから流れる言葉を心配しなくて済む",
+          "direction": "helps",
+          "strength": 0.5,
+          "severity": "ordinary",
+          "concern": "people",
+          "concern_of_8": "people"
+        },
+        {
+          "id": "p11e5",
+          "text": "会話を機械に聞かれていると思うと、気軽な雑談がしづらくなる",
+          "direction": "harms",
+          "strength": 0.4,
+          "severity": "ordinary",
+          "concern": "people",
+          "concern_of_8": "people"
+        }
+      ]
+    },
+    {
+      "id": "p12-rhythm-calibration",
+      "policy": "音楽ゲームで、判定の幅を広げた『ゆったり判定』を加え、全国ランキングは通常の判定と共通にする",
+      "effects": [
+        {
+          "id": "p12e1",
+          "text": "手が速く動かなくても、好きな曲を最後まで演奏しきれる",
+          "direction": "helps",
+          "strength": 0.6,
+          "severity": "ordinary",
+          "concern": "access",
+          "concern_of_8": "delight"
+        },
+        {
+          "id": "p12e2",
+          "text": "練習を重ねて出した満点が、ゆったり判定の満点と同じ順位に並んでしまう",
+          "direction": "harms",
+          "strength": 0.6,
+          "severity": "ordinary",
+          "concern": "standing",
+          "concern_of_8": "continuity"
+        },
+        {
+          "id": "p12e3",
+          "text": "家族や友人と腕前の差を気にせず、同じ曲を並んで遊べる",
+          "direction": "helps",
+          "strength": 0.45,
+          "severity": "ordinary",
+          "concern": "people",
+          "concern_of_8": "people"
+        },
+        {
+          "id": "p12e4",
+          "text": "ゆったり判定に慣れてしまい、通常の判定に戻すとタイミングがまるで合わない",
+          "direction": "harms",
+          "strength": 0.3,
+          "severity": "ordinary",
+          "concern": "continuity",
+          "concern_of_8": "continuity"
+        },
+        {
+          "id": "p12e5",
+          "text": "一段難しい譜面にも気軽に挑めるので、触れる曲の数が増える",
+          "direction": "helps",
+          "strength": 0.45,
+          "severity": "ordinary",
+          "concern": "access",
+          "concern_of_8": "novelty"
+        }
+      ]
+    }
+  ]
+}

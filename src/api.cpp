@@ -106,12 +106,15 @@ ServerResponse Api::route(const ServerRequest& request) {
     const auto path = std::string_view(request.path);
     const auto& method = request.method;
     if (path == "/health" && method == "GET") return response(200, health());
-    const auto ns = ns_from(request.query);
     const auto body = [&] {
         auto value = read_json(request.body);
         if (!value.is_object()) throw InputError("expected an object request");
         return value;
     };
+    // 評価と関心の一覧は、保存された人格にも名前空間にも触れない。Store は渡さない。
+    if (path == "/v1/evaluate" && method == "POST") return response(200, evaluate(body(), store_.catalogs()));
+    if (path.starts_with("/v1/concerns/") && method == "GET") return found(list_concerns(path.substr(13), store_.catalogs()));
+    const auto ns = ns_from(request.query);
     if (path == "/v1/personas") {
         if (method == "GET") return response(200, store_.list_personas(ns));
         if (method == "POST") return response(200, store_.put_persona(ns, body()));

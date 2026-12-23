@@ -9,7 +9,7 @@ inline const auto constitution_check = augur::post_only(
         return unit(result.at("rigidity")) && !result.at("episodes").empty()
             && result.at("concerns").size() == catalog.at("concerns").size()
             && std::ranges::all_of(result.at("concerns"), [&](const Json& concern) {
-                return unit(concern.at("seek")) && unit(concern.at("guard"));
+                return unit(concern.at("seek")) && unit(concern.at("guard")) && (!concern.contains("scar") || unit(concern.at("scar")));
             });
     });
 }

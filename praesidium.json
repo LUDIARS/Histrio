@@ -583,6 +583,26 @@
       ]
     },
     {
+      "file": "src/evaluate.cpp",
+      "standard": "c++23",
+      "includes": [
+        "src",
+        "include",
+        "tests",
+        "contracts"
+      ],
+      "defines": [
+        "WIN32_LEAN_AND_MEAN",
+        "NOMINMAX"
+      ],
+      "packages": [
+        "odeum-json-3-11-3",
+        "lorica-5e8281b",
+        "discutere-sqlite-3-53-4",
+        "discutere-lapilli-f4aa7d5"
+      ]
+    },
+    {
       "file": "src/opinion.cpp",
       "standard": "c++23",
       "includes": [
@@ -703,7 +723,47 @@
       ]
     },
     {
+      "file": "tests/evaluate.cpp",
+      "standard": "c++23",
+      "includes": [
+        "src",
+        "include",
+        "tests",
+        "contracts"
+      ],
+      "defines": [
+        "WIN32_LEAN_AND_MEAN",
+        "NOMINMAX"
+      ],
+      "packages": [
+        "odeum-json-3-11-3",
+        "lorica-5e8281b",
+        "discutere-sqlite-3-53-4",
+        "discutere-lapilli-f4aa7d5"
+      ]
+    },
+    {
       "file": "tools/opinion-comparison/main.cpp",
+      "standard": "c++23",
+      "includes": [
+        "src",
+        "include",
+        "tests",
+        "contracts"
+      ],
+      "defines": [
+        "WIN32_LEAN_AND_MEAN",
+        "NOMINMAX"
+      ],
+      "packages": [
+        "odeum-json-3-11-3",
+        "lorica-5e8281b",
+        "discutere-sqlite-3-53-4",
+        "discutere-lapilli-f4aa7d5"
+      ]
+    },
+    {
+      "file": "tools/opinion-comparison/player.cpp",
       "standard": "c++23",
       "includes": [
         "src",

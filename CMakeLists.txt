@@ -33,7 +33,7 @@ if(NOT WIN32)
 endif()
 
 add_library(hi_core STATIC
-  src/api.cpp src/claims.cpp src/claude.cpp src/constitution.cpp src/conversation.cpp src/database.cpp src/decision.cpp
+  src/api.cpp src/claims.cpp src/claude.cpp src/constitution.cpp src/conversation.cpp src/database.cpp src/decision.cpp src/evaluate.cpp
   src/feed.cpp src/import.cpp src/input.cpp src/learning.cpp src/opinion.cpp src/patterns.cpp
   src/profile.cpp src/questionnaire_api.cpp src/questionnaire_data.cpp src/questionnaire_followups.cpp
   src/questionnaire_profile.cpp src/questionnaire_prompts.cpp src/questionnaire_score.cpp
@@ -60,7 +60,7 @@ target_compile_definitions(histrio-server PRIVATE HI_CATALOG_PORT=${CMAKE_MATCH_
 set_target_properties(histrio-server PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/$<0:>")
 
 if(BUILD_TESTING)
-  add_executable(histrio-tests tests/acceptance.cpp tests/bootstrap.cpp tests/opinion.cpp tests/personality.cpp tests/questionnaire.cpp)
+  add_executable(histrio-tests tests/acceptance.cpp tests/bootstrap.cpp tests/evaluate.cpp tests/opinion.cpp tests/personality.cpp tests/questionnaire.cpp)
   target_link_libraries(histrio-tests PRIVATE hi_core hi_sqlite)
   target_include_directories(histrio-tests PRIVATE include)
   hi_harden(histrio-tests)
@@ -72,13 +72,15 @@ if(BUILD_TESTING)
                         questionnaire_invalid questionnaire_privacy questionnaire_followups
                         claude_output questionnaire_reply_json persona_delete voice_brief
                         constitution claims opinion opinion_replay opinion_engine opinion_api
-                        opinion_learning opinion_invalid)
+                        opinion_learning opinion_invalid
+                        player_catalog player_persona refusal refusal_record
+                        evaluate evaluate_invalid evaluate_stores_nothing)
     add_test(NAME hi.${test} COMMAND histrio-tests ${test})
     set_tests_properties(hi.${test} PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
   endforeach()
 
   # 2 つの意見形成エンジンを同じ会話で比べる。合否は付けず、結果を JSON で出す。
-  add_executable(histrio-opinion-comparison tools/opinion-comparison/main.cpp)
+  add_executable(histrio-opinion-comparison tools/opinion-comparison/main.cpp tools/opinion-comparison/player.cpp)
   target_link_libraries(histrio-opinion-comparison PRIVATE hi_core hi_sqlite)
   target_include_directories(histrio-opinion-comparison PRIVATE include tests)
   hi_harden(histrio-opinion-comparison)

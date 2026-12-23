@@ -63,8 +63,8 @@ Json find_persona(Database& db, std::string_view table, std::string_view ns, std
 }
 
 Store::Store(const std::filesystem::path& path, const Json& patterns, const Json& roles,
-             const std::optional<Json>& concerns)
-    : db_(path), roles_(review_roles(roles)), concerns_(concerns ? review_concerns(*concerns) : Json{}) {
+             Catalogs catalogs)
+    : db_(path), roles_(review_roles(roles)), catalogs_(std::move(catalogs)) {
     db_.exec("PRAGMA journal_mode=WAL;");
     db_.exec(schema);
     Transaction tx(db_);
@@ -81,7 +81,7 @@ Json Store::put_persona_unlocked(std::string_view ns, const Json& persona) {
     auto payload = !existing.is_null() && field(existing, "namespace") == ns ? existing : Json::object();
     // Store only persona fields. Conversation participants belong to the input buffer.
     for (const auto* key : {"id", "name", "display_name", "description", "speech_style", "skill_template",
-                            "seed", "script_pattern_id", "origin_session_id", "opinion_engine"}) {
+                            "seed", "script_pattern_id", "origin_session_id", "opinion_engine", "standpoint"}) {
         if (persona.contains(key)) payload[key] = field(persona, key);
     }
     for (const auto* key : {"traits", "learned_notes"}) {
@@ -109,12 +109,13 @@ Json Store::put_persona_unlocked(std::string_view ns, const Json& persona) {
     if (field(payload, "name").empty()) payload["name"] = id;
     payload["namespace"] = ns;
     if (opinion_engine(payload) == experience_engine) {
-        if (concerns_.is_null()) throw InputError("the experience engine requires a concern catalog");
-        const auto formed = build_constitution(payload, concerns_);
+        const auto formed = build_constitution(payload, catalog_for(catalogs_, standpoint_of(payload)));
         // 書かれた経験だけを正本に残す。seed から選んだ経験は、毎回同じ seed から作り直せる。
         if (field(formed, "source") == "registered") payload["episodes"] = formed.at("episodes");
     } else if (persona.contains("episodes")) {
         throw InputError("episodes require the experience engine");
+    } else if (persona.contains("standpoint")) {
+        throw InputError("a standpoint requires the experience engine");
     }
     auto profile = derive_profile(payload);
     const auto prior = find_persona(db_, "persona_profiles", ns, id);
@@ -198,7 +199,7 @@ Json Store::render_snapshot(std::string_view ns, std::string_view id) {
     const auto formed = constitution(ns, persona);
     if (!formed.is_null()) {
         snapshot["constitution"] = formed;
-        snapshot["concerns"] = concerns_;
+        snapshot["concerns"] = catalog_for(catalogs_, standpoint_of(persona));
     }
     return snapshot;
 }
@@ -231,14 +232,14 @@ Json Store::script(std::string_view ns, std::string_view id) {
 
 Json Store::constitution(std::string_view ns, const Json& persona) {
     if (persona.is_null() || opinion_engine(persona) != experience_engine) return {};
-    if (concerns_.is_null()) throw InputError("the experience engine requires a concern catalog");
+    const auto& catalog = catalog_for(catalogs_, standpoint_of(persona));
     auto rows = db_.query("SELECT key,value FROM persona_learning WHERE namespace=? AND persona_id=? "
                           "AND pattern_id=? AND pattern_version=? AND scope='concern' ORDER BY key");
     rows.bind(1, ns).bind(2, required_string(persona, "id")).bind(3, experience_engine)
-        .bind(4, "shared:" + required_string(concerns_, "version"));
+        .bind(4, "shared:" + required_string(catalog, "version"));
     auto learned = Json::object();
     while (rows.step()) learned[rows.text(0)] = rows.real(1);
-    return build_constitution(persona, concerns_, learned);
+    return build_constitution(persona, catalog, learned);
 }
 
 Json Store::put_patterns(std::string_view ns, const Json& document) {
@@ -299,7 +300,8 @@ Json Store::decide(std::string_view ns, std::string_view id, const Json& request
         const auto modifier = settings.at("reaction_learning").value(feature, 0.);
         for (auto& axis : vector) axis = std::clamp(axis.get<double>() * (1 + modifier), -1., 1.);
     }
-    auto decision = lived ? experience_record(persona, profile, formed, concerns_, request, settings, turns)
+    auto decision = lived ? experience_record(persona, profile, formed, catalog_for(catalogs_, standpoint_of(persona)), request,
+                                            settings, turns)
                           : decision_record(persona, profile, pattern, request, settings, turns);
     decision["namespace"] = ns;
     decision["persona_id"] = id;

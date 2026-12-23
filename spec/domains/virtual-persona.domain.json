@@ -44,19 +44,19 @@
       "pathPattern": "(^|/)tools/(life-script-observation|opinion-comparison)/.+$"
     },
     {
-      "pathPattern": "(^|/)src/(claims|constitution|opinion)[.]cpp$"
+      "pathPattern": "(^|/)src/(claims|constitution|evaluate|opinion)[.]cpp$"
     },
     {
       "pathPattern": "(^|/)src/experience[.]hpp$"
     },
     {
-      "pathPattern": "(^|/)contracts/(claims|constitution|opinion|opinion_stance)[.]hpp$"
+      "pathPattern": "(^|/)contracts/(claims|constitution|evaluate|opinion|opinion_stance)[.]hpp$"
     },
     {
-      "pathPattern": "(^|/)data/concerns[.]json$"
+      "pathPattern": "(^|/)data/concerns(-player)?[.]json$"
     },
     {
-      "pathPattern": "(^|/)tests/(opinion[.]cpp|fixtures/opinion/[^/]+[.]json)$"
+      "pathPattern": "(^|/)tests/((evaluate|opinion)[.]cpp|fixtures/opinion/[^/]+[.]json)$"
     }
   ],
   "specRefs": [

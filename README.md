@@ -42,11 +42,13 @@ Cc フィードはループバックの設定済み URL に `GET` と Bearer ト
 | --- | --- |
 | `GET /health` | `{"status":"ok"}` |
 | `GET /v1/personas` | 人格一覧 |
-| `POST /v1/personas` | `id` をキーに更新。任意の `seed`、`signals`、`script_pattern_id`、声色などを受け取る。`opinion_engine: "experience"` と `episodes` で経験エンジンを選ぶ |
+| `POST /v1/personas` | `id` をキーに更新。任意の `seed`、`signals`、`script_pattern_id`、声色などを受け取る。`opinion_engine: "experience"` と `episodes` で経験エンジンを選ぶ。`standpoint: "player"` で遊び手の人格になる (既定は作り手 `maker`) |
 | `DELETE /v1/personas/:id` | 指定 namespace の人格と、そのプロフィール・アンケート run・判断ログ・学習値を消す。`shared` の同名人格は残る。アンケート実行中は 409、無ければ 404 |
 | `GET /v1/personas/:id/profile` | `script_pattern_id`、版・表示名、エゴグラムなど |
 | `GET /v1/personas/:id/learning` | 現在版のロール重みと反応表の補正値。経験エンジンの人格では関心の補正値 |
 | `POST /v1/personas/:id/decide` | `messages`、任意の `event`、`situation`、`topic` を受け取り、根拠と判断 ID を保存。`incremental: true` は同じ話題の新規メッセージだけを渡す。経験エンジンの人格には、メッセージごとに `claims` (論点) を付けられる |
+| `POST /v1/evaluate` | 人格の束 × 施策の束の賛否と理由を返す。人格は `seed` か `episodes`、施策は `claims` で渡す。登録も記録もしない |
+| `GET /v1/concerns/:standpoint` | その立場の関心の一覧 (id・表示名・意味) と、論点の重さの一覧 |
 | `POST /v1/render` | `persona_id`、`intent`、`context` と任意の `decision_id` から発話を 1 件描画。`skipped` は静観または描画不可を表す |
 | `GET /v1/decisions/:id` | 判断の根拠・版・学習履歴 |
 | `POST /v1/decisions/:id/feedback` | 一意な `id` と `kind` を受け、上限付きで学習 |

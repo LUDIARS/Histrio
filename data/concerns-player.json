@@ -1,0 +1,648 @@
+{
+  "version": "concerns-player-2026-12-23.1",
+  "standpoint": "player",
+  "seeded": {
+    "min": 7,
+    "max": 10,
+    "salt": "player:"
+  },
+  "tuning": {
+    "base_care": 0.2,
+    "loss_rate": 0.65,
+    "gain_rate": 0.45,
+    "carryover": 0.5,
+    "gain": 1.8,
+    "feedback": 0.9,
+    "inertia": 0.6,
+    "change_evidence": 0.2
+  },
+  "concerns": [
+    {
+      "id": "speed",
+      "label": "テンポ・待たされないこと",
+      "meaning": "ロード、待ち合わせ、周回の長さ、やり直しの速さ",
+      "serves_others": false,
+      "helps": [],
+      "harms": [],
+      "quantities": []
+    },
+    {
+      "id": "quality",
+      "label": "出来・手触り",
+      "meaning": "操作感、不具合の少なさ、作り込み",
+      "serves_others": false,
+      "helps": [],
+      "harms": [],
+      "quantities": []
+    },
+    {
+      "id": "safety",
+      "label": "安心・失わないこと",
+      "meaning": "セーブ、持ち物、アカウントが消えない・戻せる",
+      "serves_others": false,
+      "helps": [],
+      "harms": [],
+      "quantities": []
+    },
+    {
+      "id": "cost",
+      "label": "出費・手間",
+      "meaning": "値段、課金の圧、作業の繰り返し",
+      "serves_others": false,
+      "helps": [],
+      "harms": [],
+      "quantities": []
+    },
+    {
+      "id": "novelty",
+      "label": "新しさ・変化",
+      "meaning": "新しい仕組み、更新、飽き",
+      "serves_others": false,
+      "helps": [],
+      "harms": [],
+      "quantities": []
+    },
+    {
+      "id": "continuity",
+      "label": "慣れ・積み上げ",
+      "meaning": "覚えた操作、育てたもの、かけた時間とお金が生きること",
+      "serves_others": false,
+      "helps": [],
+      "harms": [],
+      "quantities": []
+    },
+    {
+      "id": "people",
+      "label": "一緒に遊ぶ人",
+      "meaning": "仲間、助け合い、暴言、場の空気",
+      "serves_others": true,
+      "helps": [],
+      "harms": [],
+      "quantities": []
+    },
+    {
+      "id": "delight",
+      "label": "楽しさ・没入",
+      "meaning": "面白さ、物語、世界に浸ること",
+      "serves_others": false,
+      "helps": [],
+      "harms": [],
+      "quantities": []
+    },
+    {
+      "id": "mastery",
+      "label": "手応え・自分の腕で決まること",
+      "meaning": "自分で越えた達成、上達、他人や運に結果を握られないこと",
+      "serves_others": false,
+      "helps": [],
+      "harms": [],
+      "quantities": []
+    },
+    {
+      "id": "autonomy",
+      "label": "自分で選べること・自分のペース",
+      "meaning": "遊び方を選べる、日課や期限に縛られない",
+      "serves_others": false,
+      "helps": [],
+      "harms": [],
+      "quantities": []
+    },
+    {
+      "id": "fairness",
+      "label": "公平さ・納得",
+      "meaning": "課金の差、マッチング、不正、誤った制裁、運と実力",
+      "serves_others": false,
+      "helps": [],
+      "harms": [],
+      "quantities": []
+    },
+    {
+      "id": "access",
+      "label": "参加できること",
+      "meaning": "腕・時間・お金・体の条件で門前払いされない",
+      "serves_others": false,
+      "helps": [],
+      "harms": [],
+      "quantities": []
+    },
+    {
+      "id": "standing",
+      "label": "誇り・見てもらえること",
+      "meaning": "称号、順位、記録の価値、人前での恥",
+      "serves_others": false,
+      "helps": [],
+      "harms": [],
+      "quantities": []
+    }
+  ],
+  "markers": {
+    "up": [
+      "増",
+      "上が",
+      "上げ",
+      "高ま",
+      "高く",
+      "伸び",
+      "出る",
+      "良くな",
+      "かさ"
+    ],
+    "down": [
+      "減",
+      "下が",
+      "下げ",
+      "低く",
+      "落ち",
+      "省",
+      "削",
+      "抑",
+      "防",
+      "無くな",
+      "なくな",
+      "軽く",
+      "悪くな",
+      "要らな",
+      "いらな"
+    ],
+    "negations": [
+      "ない",
+      "なくて",
+      "なくな",
+      "ません",
+      "ずに",
+      "なさそう"
+    ],
+    "negation_exceptions": [
+      "かもしれない",
+      "かもしれません",
+      "に違いない",
+      "しかない",
+      "じゃない",
+      "ではない",
+      "ではありません"
+    ],
+    "status_quo": [
+      "今のまま",
+      "現状",
+      "このまま",
+      "従来",
+      "これまでの"
+    ],
+    "hedges": [
+      "かも",
+      "気がする",
+      "思う",
+      "そう",
+      "たぶん",
+      "恐らく",
+      "おそらく"
+    ],
+    "data": [
+      "実測",
+      "計測",
+      "データ",
+      "ログ",
+      "検証した",
+      "ベンチ",
+      "統計",
+      "アンケート"
+    ],
+    "examples": [
+      "前回",
+      "以前",
+      "例えば",
+      "たとえば",
+      "事例",
+      "経験上",
+      "昔"
+    ]
+  },
+  "evidence": {
+    "data": 0.8,
+    "example": 0.6,
+    "assertion": 0.4,
+    "hedge": 0.6
+  },
+  "episodes": [
+    {
+      "id": "skip-anim",
+      "concern": "speed",
+      "outcome": "gain",
+      "intensity": 0.6,
+      "genre": "モバイルRPG",
+      "note": "周回の演出を飛ばせるようになって、同じ時間で倍遊べた"
+    },
+    {
+      "id": "instant-retry",
+      "concern": "speed",
+      "outcome": "gain",
+      "intensity": 0.5,
+      "genre": "リズム",
+      "note": "ミスした瞬間にやり直せて、同じ曲を夢中で繰り返した"
+    },
+    {
+      "id": "long-queue",
+      "concern": "speed",
+      "outcome": "loss",
+      "intensity": 0.7,
+      "genre": "対戦格闘",
+      "note": "対戦相手が見つかるまで毎回 5 分待たされ、遊ぶ前に疲れた"
+    },
+    {
+      "id": "slow-grind",
+      "concern": "speed",
+      "outcome": "loss",
+      "intensity": 0.6,
+      "genre": "RPG",
+      "note": "同じ素材集めを何十回もさせられ、物語の続きを見る前にやめた"
+    },
+    {
+      "id": "tight-controls",
+      "concern": "quality",
+      "outcome": "gain",
+      "intensity": 0.7,
+      "genre": "アクション",
+      "note": "操作が思った通りに返ってきて、動かすだけで気持ちよかった"
+    },
+    {
+      "id": "street-corner",
+      "concern": "quality",
+      "outcome": "gain",
+      "intensity": 0.5,
+      "genre": "オープンワールド",
+      "note": "誰も見ないような街角まで作り込まれていて、歩き回るのが楽しかった"
+    },
+    {
+      "id": "buggy-launch",
+      "concern": "quality",
+      "outcome": "loss",
+      "intensity": 0.8,
+      "genre": "RPG",
+      "note": "発売日に買ったら進めない不具合だらけで、直るころには熱が冷めていた"
+    },
+    {
+      "id": "sloppy-port",
+      "concern": "quality",
+      "outcome": "loss",
+      "intensity": 0.6,
+      "genre": "レース",
+      "note": "移植版の操作がちぐはぐで、好きな作品なのに最後まで続かなかった"
+    },
+    {
+      "id": "save-wiped",
+      "concern": "safety",
+      "outcome": "loss",
+      "intensity": 0.9,
+      "once": true,
+      "genre": "サンドボックス",
+      "note": "80 時間ぶんのセーブデータが更新で消え、戻らなかった"
+    },
+    {
+      "id": "lost-on-death",
+      "concern": "safety",
+      "outcome": "loss",
+      "intensity": 0.7,
+      "genre": "サバイバル",
+      "note": "一度の全滅で、一晩かけて集めた装備をすべて落とした"
+    },
+    {
+      "id": "device-moved",
+      "concern": "safety",
+      "outcome": "gain",
+      "intensity": 0.6,
+      "genre": "パズル",
+      "note": "機種を変えても、続きからそのまま遊べた"
+    },
+    {
+      "id": "autosave",
+      "concern": "safety",
+      "outcome": "gain",
+      "intensity": 0.5,
+      "genre": "ストラテジー",
+      "note": "落ちても直前から再開できて、失敗を怖がらずに試せた"
+    },
+    {
+      "id": "gacha-sink",
+      "concern": "cost",
+      "outcome": "loss",
+      "intensity": 0.8,
+      "genre": "ガチャ系モバイル",
+      "note": "欲しいキャラが出るまで引いて、月の小遣いを越えた"
+    },
+    {
+      "id": "story-in-pieces",
+      "concern": "cost",
+      "outcome": "loss",
+      "intensity": 0.6,
+      "genre": "アドベンチャー",
+      "note": "本編を買ったのに、続きは追加で買わないと読めなかった"
+    },
+    {
+      "id": "all-in-one",
+      "concern": "cost",
+      "outcome": "gain",
+      "intensity": 0.6,
+      "genre": "ローグライク",
+      "note": "買い切りで全部入っていて、払った分よりずっと長く遊べた"
+    },
+    {
+      "id": "free-then-paid",
+      "concern": "cost",
+      "outcome": "gain",
+      "intensity": 0.5,
+      "genre": "カード",
+      "note": "無料のままでも最後まで遊べて、気に入ったので後から払った"
+    },
+    {
+      "id": "fresh-mechanic",
+      "concern": "novelty",
+      "outcome": "gain",
+      "intensity": 0.8,
+      "genre": "パズル",
+      "note": "見たことのない仕組みに初日で夢中になった"
+    },
+    {
+      "id": "season-twist",
+      "concern": "novelty",
+      "outcome": "gain",
+      "intensity": 0.5,
+      "genre": "バトルロイヤル",
+      "note": "新シーズンでルールが少し変わり、飽きていた遊びがまた面白くなった"
+    },
+    {
+      "id": "same-again",
+      "concern": "novelty",
+      "outcome": "loss",
+      "intensity": 0.7,
+      "genre": "スポーツ",
+      "note": "続編が前作とほとんど同じで、数時間で飽きた"
+    },
+    {
+      "id": "no-updates",
+      "concern": "novelty",
+      "outcome": "loss",
+      "intensity": 0.5,
+      "genre": "MMO",
+      "note": "何か月も新しい要素が来ず、仲間内で話すことも無くなった"
+    },
+    {
+      "id": "nerf-no-refund",
+      "concern": "continuity",
+      "outcome": "loss",
+      "intensity": 0.9,
+      "once": true,
+      "genre": "ガチャ系モバイル",
+      "note": "育て切ったキャラが予告なく弱くされ、かけた時間もお金も戻らなかった"
+    },
+    {
+      "id": "controls-changed",
+      "concern": "continuity",
+      "outcome": "loss",
+      "intensity": 0.7,
+      "genre": "MOBA",
+      "note": "大型更新で操作と画面が全部変わり、体が覚えた動きが使えなくなった"
+    },
+    {
+      "id": "data-carried",
+      "concern": "continuity",
+      "outcome": "gain",
+      "intensity": 0.6,
+      "genre": "育成シミュレーション",
+      "note": "前作のデータを引き継げて、続きを遊ぶ気持ちで始められた"
+    },
+    {
+      "id": "years-later",
+      "concern": "continuity",
+      "outcome": "gain",
+      "intensity": 0.5,
+      "genre": "落ち物パズル",
+      "note": "何年ぶりに触っても同じ操作で遊べて、すぐ戻れた"
+    },
+    {
+      "id": "guild-nights",
+      "concern": "people",
+      "outcome": "gain",
+      "intensity": 0.8,
+      "genre": "MMO",
+      "note": "同じギルドの人と毎晩話すのが、遊びそのものより楽しみになった"
+    },
+    {
+      "id": "quiet-helper",
+      "concern": "people",
+      "outcome": "gain",
+      "intensity": 0.6,
+      "genre": "協力アクション",
+      "note": "上手い人が黙って手伝ってくれて、自分も次の人を手伝うようになった"
+    },
+    {
+      "id": "toxic-chat",
+      "concern": "people",
+      "outcome": "loss",
+      "intensity": 0.8,
+      "genre": "FPS",
+      "note": "味方から暴言を浴び続け、対戦を開くのが怖くなった"
+    },
+    {
+      "id": "friends-left",
+      "concern": "people",
+      "outcome": "loss",
+      "intensity": 0.6,
+      "genre": "パーティ",
+      "note": "一緒に始めた友達が先にやめて、一人で続ける理由が無くなった"
+    },
+    {
+      "id": "ending-tears",
+      "concern": "delight",
+      "outcome": "gain",
+      "intensity": 0.8,
+      "genre": "ノベル",
+      "note": "結末で泣いて、しばらく他のゲームが手に付かなかった"
+    },
+    {
+      "id": "just-walking",
+      "concern": "delight",
+      "outcome": "gain",
+      "intensity": 0.6,
+      "genre": "オープンワールド",
+      "note": "目的を忘れて景色を見て歩くだけで一晩過ぎた"
+    },
+    {
+      "id": "only-rewards",
+      "concern": "delight",
+      "outcome": "loss",
+      "intensity": 0.7,
+      "genre": "放置・育成",
+      "note": "報酬のために続けているだけで、楽しいとは思っていないことに気付いた"
+    },
+    {
+      "id": "mood-broken",
+      "concern": "delight",
+      "outcome": "loss",
+      "intensity": 0.5,
+      "genre": "ホラー",
+      "note": "怖い場面のたびに販売の案内が出て、気持ちが冷めた"
+    },
+    {
+      "id": "boss-beaten",
+      "concern": "mastery",
+      "outcome": "gain",
+      "intensity": 0.9,
+      "genre": "高難度アクション",
+      "note": "何十回も負けた相手を自分の腕で倒し、手が震えた"
+    },
+    {
+      "id": "practice-paid",
+      "concern": "mastery",
+      "outcome": "gain",
+      "intensity": 0.6,
+      "genre": "対戦格闘",
+      "note": "練習した分だけ勝てるようになり、上達が自分で分かった"
+    },
+    {
+      "id": "auto-win",
+      "concern": "mastery",
+      "outcome": "loss",
+      "intensity": 0.7,
+      "genre": "RPG",
+      "note": "おまかせ戦闘を入れたら勝てたが、何もした気がしなかった"
+    },
+    {
+      "id": "team-wipe",
+      "concern": "mastery",
+      "outcome": "loss",
+      "intensity": 0.7,
+      "genre": "協力アクション",
+      "note": "自分は一度も倒れなかったのに、味方の失敗で全員やり直しになった"
+    },
+    {
+      "id": "own-pace",
+      "concern": "autonomy",
+      "outcome": "gain",
+      "intensity": 0.7,
+      "genre": "経営シミュレーション",
+      "note": "期限が無く、週末だけ遊ぶ自分のペースで最後まで行けた"
+    },
+    {
+      "id": "my-build",
+      "concern": "autonomy",
+      "outcome": "gain",
+      "intensity": 0.6,
+      "genre": "カード",
+      "note": "強い型が一つに決まっておらず、好きな戦い方のまま通用した"
+    },
+    {
+      "id": "daily-chain",
+      "concern": "autonomy",
+      "outcome": "loss",
+      "intensity": 0.8,
+      "genre": "モバイルRPG",
+      "note": "毎日の課題を落とすと損をする作りで、旅行中も気が休まらなかった"
+    },
+    {
+      "id": "one-answer",
+      "concern": "autonomy",
+      "outcome": "loss",
+      "intensity": 0.6,
+      "genre": "アドベンチャー",
+      "note": "決まった手順しか通らず、自分で考えた解き方を受け付けてもらえなかった"
+    },
+    {
+      "id": "paid-power",
+      "concern": "fairness",
+      "outcome": "loss",
+      "intensity": 0.8,
+      "genre": "対戦モバイル",
+      "note": "長く練習したのに、買った装備の差だけで負けた"
+    },
+    {
+      "id": "false-ban",
+      "concern": "fairness",
+      "outcome": "loss",
+      "intensity": 0.9,
+      "once": true,
+      "genre": "FPS",
+      "note": "何もしていないのに不正扱いで止められ、説明も謝罪も無かった"
+    },
+    {
+      "id": "even-match",
+      "concern": "fairness",
+      "outcome": "gain",
+      "intensity": 0.6,
+      "genre": "オンライン将棋・囲碁",
+      "note": "同じくらいの相手と当たり続け、勝っても負けても納得できた"
+    },
+    {
+      "id": "cheater-gone",
+      "concern": "fairness",
+      "outcome": "gain",
+      "intensity": 0.6,
+      "genre": "バトルロイヤル",
+      "note": "通報した不正者がすぐいなくなり、ちゃんと見てくれていると感じた"
+    },
+    {
+      "id": "first-boss-wall",
+      "concern": "access",
+      "outcome": "loss",
+      "intensity": 0.8,
+      "genre": "高難度アクション",
+      "note": "最初のボスを越えられず、評判の物語を一つも見られないまま積んだ"
+    },
+    {
+      "id": "kicked-novice",
+      "concern": "access",
+      "outcome": "loss",
+      "intensity": 0.7,
+      "genre": "協力狩り",
+      "note": "初心者だと分かった途端に部屋から外され、覚える場が無かった"
+    },
+    {
+      "id": "assist-settings",
+      "concern": "access",
+      "outcome": "gain",
+      "intensity": 0.7,
+      "genre": "アクションアドベンチャー",
+      "note": "補助の設定のおかげで、手が思うように動かなくても最後まで遊べた"
+    },
+    {
+      "id": "late-start",
+      "concern": "access",
+      "outcome": "gain",
+      "intensity": 0.6,
+      "genre": "MMO",
+      "note": "3 年遅れで始めても、追い付ける道が用意されていた"
+    },
+    {
+      "id": "rare-title",
+      "concern": "standing",
+      "outcome": "gain",
+      "intensity": 0.7,
+      "genre": "MMO",
+      "note": "取るのが難しい称号を付けていたら、知らない人に声を掛けられた"
+    },
+    {
+      "id": "run-shared",
+      "concern": "standing",
+      "outcome": "gain",
+      "intensity": 0.5,
+      "genre": "リズム",
+      "note": "自分の記録の動画が広まり、うまいと言ってもらえた"
+    },
+    {
+      "id": "reward-reissued",
+      "concern": "standing",
+      "outcome": "loss",
+      "intensity": 0.8,
+      "once": true,
+      "genre": "バトルロイヤル",
+      "note": "苦労して取った限定の報酬が、後から全員に配られた"
+    },
+    {
+      "id": "last-place-shown",
+      "concern": "standing",
+      "outcome": "loss",
+      "intensity": 0.6,
+      "genre": "レース",
+      "note": "成績が全員に見える画面で最下位を晒され、参加するのが嫌になった"
+    }
+  ]
+}

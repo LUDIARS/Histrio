@@ -14,9 +14,12 @@ struct Conflict : std::runtime_error { using std::runtime_error::runtime_error; 
 // Thread-safety: thread-safe
 class Store {
 public:
-    /** concerns は経験エンジンの関心カタログ。渡さない場合、経験エンジンの人格は登録できない。 */
+    /** catalogs は経験エンジンの、立場ごとの関心カタログ。無い立場の人格は登録できない。 */
     Store(const std::filesystem::path& path, const Json& patterns, const Json& roles,
-          const std::optional<Json>& concerns = std::nullopt);
+          Catalogs catalogs = {});
+
+    /** 起動時に読んだきり変わらない。 */
+    const Catalogs& catalogs() const { return catalogs_; }
 
     Json put_persona(std::string_view ns, const Json& persona);
     Json list_personas(std::string_view ns);
@@ -56,7 +59,7 @@ private:
     std::set<std::pair<std::string, std::string>> pending_questionnaires_;
     Database db_;
     Json roles_;
-    Json concerns_;
+    const Catalogs catalogs_;
 };
 
 } // namespace hi

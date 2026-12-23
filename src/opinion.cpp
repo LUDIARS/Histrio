@@ -51,73 +51,156 @@ double care_for(const Json& concern, int direction) {
     return concern.at(direction > 0 ? "seek" : "guard").get<double>();
 }
 
-Json describe(const Json& constitution, const Arguments& arguments, double position) {
+/** 整合の計算の途中の状態。拒否の扱いが要るまでは 1 つだけで足りる。 */
+struct Mind {
+    Arguments arguments;
+    double position = 0;
+
+    void hear(const Json& constitution, const Json& claim) {
+        const auto id = field(claim, "concern");
+        const auto direction = claim.at("direction").get<int>();
+        auto& argument = arguments.try_emplace({id, direction},
+            Argument{direction, care_for(concern_of(constitution, id), direction), 0.}).first->second;
+        const auto strength = claim.at("strength").get<double>();
+        // 同じ論点の繰り返しは頭打ちになる。変更そのものへの構え (floor) は積み上がらない。
+        argument.evidence = claim.value("floor", false) ? std::max(argument.evidence, strength)
+                                                        : 1 - (1 - argument.evidence) * (1 - strength);
+    }
+
+    static Mind resume(const Json& constitution, const Json& position, const Json& known) {
+        Mind mind;
+        mind.position = position.get<double>();
+        for (const auto& argument : known) {
+            const auto id = field(argument, "concern");
+            const auto direction = argument.at("direction").get<int>();
+            mind.arguments.emplace(std::pair{id, direction},
+                                   Argument{direction, care_for(concern_of(constitution, id), direction),
+                                            argument.at("evidence").get<double>(), argument.at("acceptance").get<double>()});
+        }
+        return mind;
+    }
+
+    Json list() const {
+        auto result = Json::array();
+        for (const auto& [key, argument] : arguments)
+            result.push_back({{"concern", key.first}, {"direction", key.second}, {"evidence", argument.evidence},
+                              {"care", argument.care}, {"acceptance", argument.acceptance}});
+        return result;
+    }
+};
+
+/** (関心, 重さ) → 証拠の強さ。採否は掛けない (自分に都合よく軽く見られない)。 */
+using Refusals = std::map<std::pair<std::string, std::string>, double>;
+
+/** 取り返しのつかない痛い目を見た関心では、日々の学習で減らない不信のほうで受ける。 */
+double wariness(const Json& concern) {
+    return std::max(concern.at("guard").get<double>(), concern.value("scar", 0.));
+}
+
+Json describe(const Json& constitution, const Mind& mind, const Refusals& refusals, double position) {
     std::vector<std::pair<double, Json>> ranked;
     double helps = 0;
     double harms = 0;
     double untouched = 1;
     double others = 0;
-    auto list = Json::array();
     auto discounted = Json::array();
-    for (const auto& [key, argument] : arguments) {
+    const auto count = [&](const Json& concern, int direction, double weight, double pull) {
+        (direction > 0 ? helps : harms) += pull;
+        untouched *= 1 - weight;
+        if (concern.at("serves_others").get<bool>()) others += pull;
+        Json reason{{"concern", concern.at("id")}, {"label", concern.at("label")},
+                    {"effect", direction > 0 ? "helps" : "harms"}, {"pull", pull}};
+        if (!field(concern, "note").empty()) reason["experience"] = concern.at("note");
+        return reason;
+    };
+    for (const auto& [key, argument] : mind.arguments) {
         const auto& concern = concern_of(constitution, key.first);
         const auto pull = argument.weight() * argument.acceptance;
-        (argument.direction > 0 ? helps : harms) += pull;
-        untouched *= 1 - argument.weight();
-        if (concern.at("serves_others").get<bool>()) others += pull;
-        list.push_back({{"concern", key.first}, {"direction", key.second}, {"evidence", argument.evidence},
-                        {"care", argument.care}, {"acceptance", argument.acceptance}});
-        Json reason{{"concern", key.first}, {"label", concern.at("label")},
-                    {"effect", argument.direction > 0 ? "helps" : "harms"}, {"pull", pull}};
-        if (!field(concern, "note").empty()) reason["experience"] = concern.at("note");
+        ranked.emplace_back(pull, count(concern, argument.direction, argument.weight(), pull));
         if (argument.direction * position < -.15 && argument.weight() >= .1) discounted.push_back(concern.at("label"));
-        ranked.emplace_back(pull, std::move(reason));
+    }
+    for (const auto& [key, evidence] : refusals) {
+        const auto& concern = concern_of(constitution, key.first);
+        const auto weight = wariness(concern) * evidence;
+        auto reason = count(concern, -1, weight, weight);
+        reason["refused"] = true;
+        ranked.emplace_back(weight, std::move(reason));
     }
     std::ranges::stable_sort(ranked, std::ranges::greater{}, &std::pair<double, Json>::first);
     auto reasons = Json::array();
     for (std::size_t i = 0; i < ranked.size() && i < 3; ++i) reasons.push_back(std::move(ranked[i].second));
     const auto total = helps + harms;
     return {{"position", position}, {"conflict", total > 0 ? 2 * std::min(helps, harms) / total : 0.},
-            {"stake", 1 - untouched}, {"others", total > 0 ? others / total : 0.}, {"arguments", list},
+            {"stake", 1 - untouched}, {"others", total > 0 ? others / total : 0.}, {"arguments", mind.list()},
             {"reasons", reasons}, {"discounted", discounted}};
 }
 }
 
-Json form_opinion(const Json& constitution, const Json& previous, const Json& batches) { return ::augur::invoke_observed(::augur::ContractSpec{"C-24", "1a7caeec", "src/opinion.cpp:83"}, hi::contracts::opinion_check, [&]() -> Json { /* augur-inject:contract-wrap:1a7caeec */
+Json form_opinion(const Json& constitution, const Json& previous, const Json& batches) { return ::augur::invoke_observed(::augur::ContractSpec{"C-24", "1a7caeec", "src/opinion.cpp:136"}, hi::contracts::opinion_check, [&]() -> Json { /* augur-inject:contract-wrap:1a7caeec */
     const auto& tuning = constitution.at("tuning");
     const auto rigidity = constitution.at("rigidity").get<double>();
     const Dynamics dynamics{tuning.at("gain").get<double>(),
                             tuning.at("feedback").get<double>() * (.5 + .5 * rigidity),
                             tuning.at("inertia").get<double>() * rigidity};
-    Arguments arguments;
-    double position = 0;
+    // weighed は普通の論点だけ、lenient は重さの印を無視して全部を足した場合。印の付いた損を聞くまでは同じもの。
+    Mind weighed;
+    std::optional<Mind> lenient;
+    Refusals refusals;
     if (!previous.is_null()) {
-        position = previous.at("position").get<double>();
-        for (const auto& known : previous.at("arguments")) {
-            const auto id = field(known, "concern");
-            const auto direction = known.at("direction").get<int>();
-            arguments.emplace(std::pair{id, direction},
-                              Argument{direction, care_for(concern_of(constitution, id), direction),
-                                       known.at("evidence").get<double>(), known.at("acceptance").get<double>()});
+        const bool refused = previous.contains("refused");
+        weighed = Mind::resume(constitution, previous.at(refused ? "weighed" : "position"), previous.at("arguments"));
+        if (refused) {
+            lenient = Mind::resume(constitution, previous.at("lenient"), previous.at("lenient_arguments"));
+            for (const auto& known : previous.at("refused"))
+                refusals.emplace(std::pair{field(known, "concern"), field(known, "severity")}, known.at("evidence").get<double>());
         }
     }
     for (const auto& batch : batches) {
+        const auto severe = [](const Json& claim) { return claim.contains("severity"); };
+        if (!lenient && std::ranges::any_of(batch, severe)) lenient = weighed;
+        bool heard = false;
         for (const auto& claim : batch) {
-            const auto id = field(claim, "concern");
-            const auto direction = claim.at("direction").get<int>();
-            auto& argument = arguments.try_emplace({id, direction},
-                Argument{direction, care_for(concern_of(constitution, id), direction), 0.}).first->second;
-            const auto strength = claim.at("strength").get<double>();
-            // 同じ論点の繰り返しは頭打ちになる。変更そのものへの構え (floor) は積み上がらない。
-            argument.evidence = claim.value("floor", false) ? std::max(argument.evidence, strength)
-                                                            : 1 - (1 - argument.evidence) * (1 - strength);
+            if (lenient) lenient->hear(constitution, claim);
+            if (severe(claim)) {
+                auto& evidence = refusals[{field(claim, "concern"), field(claim, "severity")}];
+                evidence = 1 - (1 - evidence) * (1 - claim.at("strength").get<double>());
+            } else {
+                weighed.hear(constitution, claim);
+                heard = true;
+            }
         }
-        if (!batch.empty()) position = settle(arguments, position, dynamics);
+        if (heard) weighed.position = settle(weighed.arguments, weighed.position, dynamics);
+        if (lenient && !batch.empty()) lenient->position = settle(lenient->arguments, lenient->position, dynamics);
     }
-    return describe(constitution, arguments, position);
+    if (!lenient) return describe(constitution, weighed, refusals, weighed.position);
+
+    double accepted = 1;
+    auto refused = Json::array();
+    for (const auto& [key, evidence] : refusals) {
+        const auto care = wariness(concern_of(constitution, key.first));
+        accepted *= 1 - care * evidence;
+        refused.push_back({{"concern", key.first}, {"severity", key.second}, {"evidence", evidence}, {"care", care}});
+    }
+    // 拒否が半分を超えたら、良い点をいくら足しても賛成にはならない。足し算より甘くもしない。
+    const auto refusal = 1 - accepted;
+    auto opinion = describe(constitution, weighed, refusals,
+                            std::min(lenient->position, accepted * weighed.position - refusal));
+    opinion["refusal"] = refusal;
+    opinion["refused"] = refused;
+    opinion["weighed"] = weighed.position;
+    opinion["lenient"] = lenient->position;
+    opinion["lenient_arguments"] = lenient->list();
+    return opinion;
 }, constitution, previous, batches); /* augur-inject:contract-end:1a7caeec */ }
 
-Vector opinion_stance(const Json& opinion) { return ::augur::invoke_observed(::augur::ContractSpec{"C-25", "1ca4bf66", "src/opinion.cpp:117"}, hi::contracts::opinion_stance_check, [&]() -> Vector { /* augur-inject:contract-wrap:1ca4bf66 */
+Json opinion_state(const Json& opinion) {
+    Json state{{"position", opinion.at("position")}, {"arguments", opinion.at("arguments")}};
+    if (opinion.contains("refused"))
+        for (const auto* key : {"refused", "weighed", "lenient", "lenient_arguments"}) state[key] = opinion.at(key);
+    return state;
+}
+
+Vector opinion_stance(const Json& opinion) { return ::augur::invoke_observed(::augur::ContractSpec{"C-25", "1ca4bf66", "src/opinion.cpp:200"}, hi::contracts::opinion_stance_check, [&]() -> Vector { /* augur-inject:contract-wrap:1ca4bf66 */
     const auto position = opinion.at("position").get<double>();
     const auto conflict = opinion.at("conflict").get<double>();
     const auto stake = opinion.at("stake").get<double>();
@@ -150,6 +233,7 @@ Json experience_frame(const Json& constitution, const Json& opinion) {
         healthy = topic + (helps ? "が良くなる点" : "が損なわれる点") + "を重く見て、"
                 + (position > .15 ? "賛成寄り" : position < -.15 ? "慎重寄り" : "まだ迷っている");
         if (!opinion.at("discounted").empty()) healthy += "。" + quote(opinion.at("discounted").at(0)) + "の話は軽く見ている";
+        if (reason.contains("refused")) healthy += "。" + topic + "の損は、ほかの良い点では埋め合わせにならない";
         stress = healthy + "。言い切る前に裏付けを一つ確認する";
     }
     // 固い人格は押されると根拠付きで言い返し、動きやすい人格は一歩引く。

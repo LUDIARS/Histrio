@@ -130,14 +130,14 @@
     },
     {
       "id": "C-23",
-      "criterion": "C-23 extract_claims(…): 論点の関心・向き・強さだけを返し、本文と話者を残さない",
+      "criterion": "C-23 extract_claims(…): 論点の関心・向き・強さと、普通でない損の重さだけを返し、本文と話者を残さない",
       "symbol": "extract_claims",
       "file": "src/claims.cpp",
       "module": "contracts/claims.hpp"
     },
     {
       "id": "C-24",
-      "criterion": "C-24 form_opinion(…): 論点と賛否を整合させ、賛否を [-1,1]、理由を 3 件以内で返す",
+      "criterion": "C-24 form_opinion(…): 論点と賛否を整合させ、賛否を [-1,1]、理由を 3 件以内で返す。拒否は足し算だけの賛否より甘くしない",
       "symbol": "form_opinion",
       "file": "src/opinion.cpp",
       "module": "contracts/opinion.hpp"
@@ -148,6 +148,13 @@
       "symbol": "opinion_stance",
       "file": "src/opinion.cpp",
       "module": "contracts/opinion_stance.hpp"
+    },
+    {
+      "id": "C-26",
+      "criterion": "C-26 evaluate(…): 人格 × 議題の全部の組を、何も保存せずに [-1,1] の賛否・拒否の強さ・2 件以内の理由で返す",
+      "symbol": "evaluate",
+      "file": "src/evaluate.cpp",
+      "module": "contracts/evaluate.hpp"
     }
   ]
 }
